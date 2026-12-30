@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trợ lý Pháp lý Thanh tra Số cấp xã — Công an phường Mũi Né, Công an tỉnh Lâm Đồng</title>
+<style>
+  :root {
+    --green-dark: #083B2B;
+    --green-main: #0B4F3A;
+    --green-soft: #E8F3EE;
+    --red-main: #9E1B1E;
+    --red-soft: #FDF2F2;
+    --gold: #C8961E;
+    --gold-light: #FFFBEB;
+    --ink: #1A202C;
+    --muted: #4A5568;
+    --border: #CBD5E0;
+    --bg: #F4F6F5;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Times New Roman", Georgia, serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  .ui-sans {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-main) 65%, #12694E 100%);
+    color: #fff;
+    border-bottom: 4px solid var(--gold);
+    padding: 18px 20px;
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .unit-tag {
+    font-size: 12.5px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #FDE68A;
+    font-weight: 700;
+  }
+  h1 {
+    font-size: 23px;
+    margin: 4px 0;
+    letter-spacing: 0.3px;
+  }
+  .sub {
+    font-size: 13.5px;
+    color: #E2E8F0;
+  }
+  .author-badge {
+    background: rgba(255,255,255,0.11);
+    border: 1px solid rgba(253,230,138,0.45);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    text-align: right;
+  }
+  .safety-bar {
+    background: var(--gold-light);
+    border-bottom: 1px solid #F6E05E;
+    color: #744210;
+    padding: 9px 20px;
+    font-size: 13.5px;
+  }
+  .safety-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 18px auto 40px;
+    padding: 0 16px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: var(--ink);
+  }
+  .tab-btn:hover {
+    border-color: var(--green-main);
+    background: var(--green-soft);
+  }
+  .tab-btn.active {
+    background: var(--green-main);
+    color: #fff;
+    border-color: var(--green-dark);
+    box-shadow: 0 4px 10px rgba(11,79,58,0.22);
+  }
+  .tab-num {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--red-main);
+    display: block;
+  }
+  .tab-btn.active .tab-num { color: #FDE68A; }
+  .tab-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 2px;
+    display: block;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card-title {
+    font-size: 18px;
+    color: var(--green-main);
+    border-bottom: 2px solid var(--red-main);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 820px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .author-badge { text-align: left; width: 100%; }
+  }
+  .preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    background: var(--green-soft);
+    color: var(--green-dark);
+    border: 1px solid #9AE6B4;
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .preset-btn:hover { background: #C6F6D5; }
+  label.field-lbl {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 10px 0 5px;
+    color: var(--green-dark);
+  }
+  select, input[type="date"], input[type="number"], input[type="text"] {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #A0AEC0;
+    border-radius: 6px;
+    font-size: 14.5px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 10px;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    margin-bottom: 7px;
+    background: #FAFCFB;
+    font-size: 14px;
+  }
+  .check-item input { margin-top: 4px; transform: scale(1.15); }
+  .result-box {
+    border-left: 5px solid var(--green-main);
+    background: var(--green-soft);
+    padding: 15px 16px;
+    border-radius: 6px;
+  }
+  .result-box.warn {
+    border-left-color: #D69E2E;
+    background: var(--gold-light);
+  }
+  .result-box.danger {
+    border-left-color: var(--red-main);
+    background: var(--red-soft);
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .b-green { background: #C6F6D5; color: #22543D; }
+  .b-yellow { background: #FEFCBF; color: #744210; }
+  .b-red { background: #FED7D7; color: #822727; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--green-main);
+    color: #fff;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  .risk-row {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .risk-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+  }
+</style>
+</head>
+<body class="ui-sans">
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="unit-tag">BỘ CÔNG AN • CÔNG AN TỈNH LÂM ĐỒNG ★ CÔNG AN PHƯỜNG MŨI NÉ</div>
+      <h1>TRỢ LÝ PHÁP LÝ THANH TRA SỐ CẤP XÃ</h1>
+      <div class="sub">Sản phẩm số kèm theo Bài dự thi Tìm hiểu 60 năm Ngày truyền thống lực lượng Thanh tra CAND (28/5/1967 – 28/5/2027)</div>
+    </div>
+    <div class="author-badge">
+      <strong>Tác giả: Thiếu tá Trần Doãn Khánh</strong><br>
+      Công an phường Mũi Né, Công an tỉnh Lâm Đồng<br>
+      <em>Phiên bản độc lập Offline v1.0 (12/2026)</em>
+    </div>
+  </div>
+</header>
+
+<div class="safety-bar">
+  <div class="safety-inner">
+    <strong>NGUYÊN TẮC BẢO ĐẢM AN TOÀN, BẢO MẬT (NQ 32-NQ/TW ngày 06/11/2026):</strong>
+    <span>Ứng dụng chạy cục bộ 100% trên trình duyệt, chỉ nạp văn bản QPPL công khai. <strong>Tuyệt đối không nhập họ tên thật, số Căn cước, địa chỉ công dân hoặc thông tin mật.</strong> Kết quả là gợi ý nghiệp vụ để cán bộ và Chỉ huy đối chiếu văn bản gốc.</span>
+  </div>
+</div>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">
+      <span class="tab-num">Phân hệ 01 • TT 176/2026/TT-BCA</span>
+      <span class="tab-title">Phân loại đơn & 05 Điều kiện hợp lệ</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab(1)">
+      <span class="tab-num">Phân hệ 02 • Đếm ngược mốc hạn</span>
+      <span class="tab-title">Tính hạn tự động (03–05–07–10–15–30 ngày)</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab(2)">
+      <span class="tab-num">Phân hệ 03 • Bộ ba Thông tư 2026</span>
+      <span class="tab-title">Cẩm nang TT 131 – 172 – 176 & 05 Biểu mẫu</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab(3)">
+      <span class="tab-num">Phân hệ 04 • Phòng ngừa từ sớm</span>
+      <span class="tab-title">Bản đồ rủi ro 05 vùng & Đối thoại 48h</span>
+    </button>
+  </div>
+
+  <!-- PHÂN HỆ 1 -->
+  <div class="panel active" id="panel-0">
+    <div class="card">
+      <div class="card-title">1. Phân loại đơn theo bản chất & Kiểm tra 05 điều kiện xử lý (Thông tư 176/2026/TT-BCA)</div>
+      <div style="margin-bottom:8px;font-size:13.5px;color:var(--muted);">Nạp nhanh 04 tình huống mô phỏng ẩn danh tại địa bàn du lịch Mũi Né:</div>
+      <div class="preset-bar">
+        <button class="preset-btn" onclick="loadPreset(1)">Tình huống 1: Khiếu nại QĐ xử phạt lưu trú nước ngoài</button>
+        <button class="preset-btn" onclick="loadPreset(2)">Tình huống 2: Đơn gộp tiếng ồn + tố giác cưỡng đoạt có video</button>
+        <button class="preset-btn" onclick="loadPreset(3)">Tình huống 3: Đơn tố cáo giấu tên nhưng có chứng cứ rõ</button>
+        <button class="preset-btn" onclick="loadPreset(4)">Tình huống 4: Đơn tranh chấp ranh đất dân sự gửi nhầm CAP</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label class="field-lbl">Bước A - Kiểm tra 05 điều kiện đủ điều kiện xử lý (điểm a khoản 2 Điều 7 TT 176/2026):</label>
+          <label class="check-item"><input type="checkbox" id="c1" checked onchange="evalPetition()"> <span><strong>1. Ngôn ngữ hợp lệ:</strong> Đơn viết bằng tiếng Việt (nếu tiếng nước ngoài phải kèm bản dịch được công chứng/chứng thực).</span></label>
+          <label class="check-item"><input type="checkbox" id="c2" checked onchange="evalPetition()"> <span><strong>2. Thời gian viết đơn:</strong> Ghi rõ ngày, tháng, năm viết đơn; đã đóng dấu <strong>“ĐẾN”</strong> tại trang đầu (Điều 6).</span></label>
+          <label class="check-item"><input type="checkbox" id="c3" checked onchange="evalPetition()"> <span><strong>3. Định danh bắt buộc (điểm a khoản 2 Điều 7):</strong> Ghi rõ họ tên, địa chỉ và <strong>Số Căn cước / Giấy chứng nhận căn cước / Hộ chiếu</strong>.</span></label>
+          <label class="check-item"><input type="checkbox" id="c4" checked onchange="evalPetition()"> <span><strong>4. Chữ ký / Điểm chỉ gốc:</strong> Có chữ ký hoặc điểm chỉ trực tiếp (không phải chữ ký photo; tố cáo không nhận ủy quyền không hợp lệ).</span></label>
+          <label class="check-item"><input type="checkbox" id="c5" checked onchange="evalPetition()"> <span><strong>5. Không trùng lặp / đã xử lý 01 lần:</strong> Không phải đơn gửi lại cùng nội dung đã hướng dẫn/thông báo chuyển đơn (quy tắc 01 lần Mẫu 03, 04, 05) mà không có tình tiết mới.</span></label>
+
+          <label class="field-lbl">Bước B — Bản chất yêu cầu thực tế trong đơn (không phụ thuộc tiêu đề đơn):</label>
+          <select id="pNature" onchange="evalPetition()">
+            <option value="kn_cap">Yêu cầu xem xét lại QĐ hành chính / hành vi hành chính của Trưởng CAP hoặc CBCS thuộc CAP</option>
+            <option value="kn_cat">Khiếu nại lần hai hoặc khiếu nại QĐ/hành vi thuộc thẩm quyền Giám đốc Công an tỉnh</option>
+            <option value="tc_cap">Báo cho biết hành vi vi phạm pháp luật/điều lệnh của CBCS thuộc quyền quản lý để xử lý</option>
+            <option value="pakn_cap">Phản ánh trật tự đô thị, tiếng ồn dịch vụ ven biển, góp ý lề lối tiếp dân thuộc phạm vi CAP</option>
+            <option value="multi_crime">Đơn nhiều nội dung: vừa khiếu nại/phản ánh hành chính, vừa có nội dung TỐ GIÁC TỘI PHẠM kèm tài liệu/chứng cứ</option>
+            <option value="multi_normal">Đơn nhiều nội dung hành chính khác nhau (khiếu nại + tố cáo + kiến nghị) không chứa tố giác tội phạm</option>
+            <option value="anon_evidence">Đơn không rõ họ tên/CCCD nhưng cung cấp tài liệu, vật chứng, hình ảnh vi phạm cụ thể, kiểm chứng được</option>
+            <option value="civil_out">Tranh chấp đất đai, hợp đồng dân sự, thẩm quyền thuộc UBND phường hoặc Tòa án nhân dân</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-lbl">Kết quả tham mưu phân loại & Biểu mẫu áp dụng:</label>
+          <div id="petitionResult" class="result-box"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHÂN HỆ 2 -->
+  <div class="panel" id="panel-1">
+    <div class="card">
+      <div class="card-title">2. Tính tự động mốc thời hạn xử lý đơn & Cảnh báo sớm 02 ngày làm việc</div>
+      <div class="grid-2">
+        <div>
+          <label class="field-lbl">Ngày tiếp nhận & đóng dấu “ĐẾN”:</label>
+          <input type="date" id="arrivalDate" onchange="calcDeadlines()">
+          <label class="field-lbl">Số ngày nghỉ Lễ / Tết chính thức trùng vào kỳ hạn (ngoài Thứ Bảy, Chủ Nhật):</label>
+          <input type="number" id="holidayCount" value="0" min="0" max="15" onchange="calcDeadlines()">
+          <div style="margin-top:12px;padding:12px;background:#F8FAFC;border:1px solid var(--border);border-radius:6px;font-size:13.5px;">
+            <strong>Nguyên tắc tính hạn theo TT 176/2026 & TT 172/2026:</strong><br>
+            • Các mốc tính theo <strong>ngày làm việc</strong> (03, 05, 07, 10, 30 ngày làm việc): hệ thống tự động bỏ qua Thứ Bảy, Chủ Nhật và cộng bù số ngày nghỉ Lễ/Tết.<br>
+            • Mốc <strong>15 ngày</strong> (thông báo kết quả cho cơ quan, tổ chức chuyển đơn thông thường) tính theo ngày dương lịch (nếu trùng ngày nghỉ thì dời sang ngày làm việc kế tiếp).
+          </div>
+        </div>
+        <div>
+          <div id="deadlineSummary" class="result-box" style="margin-bottom:10px;"></div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">Mốc pháp lý</th>
+            <th style="width:42%">Nghiệp vụ áp dụng trực tiếp tại Công an cấp xã</th>
+            <th style="width:22%">Cảnh báo sớm (-02 ngày LV)</th>
+            <th style="width:22%">Hạn chót hoàn thành</th>
+          </tr>
+        </thead>
+        <tbody id="deadlineTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PHÂN HỆ 3 -->
+  <div class="panel" id="panel-2">
+    <div class="card">
+      <div class="card-title">3. Cẩm nang tra cứu nhanh 05 Biểu mẫu mới (TT 176/2026) & Bộ ba Thông tư 2026</div>
+      <div class="result-box danger" style="margin-bottom:14px;">
+        <strong>⚠️ CẢNH BÁO NGHIỆP VỤ BẮT BUỘC TỪ NGÀY 14/12/2026:</strong>
+        Thông tư 176/2026/TT-BCA đã <strong>THAY THẾ</strong> Thông tư 19/2022/TT-BCA và Thông tư 85/2020/TT-BCA; đồng thời <strong>BÃI BỎ Mẫu số 12 và Mẫu số 13</strong> của Thông tư 01/2023/TT-BCA. Tuyệt đối sử dụng bộ <strong>05 biểu mẫu mới (Mẫu 01 – Mẫu 05)</strong> dưới đây; lưu ý <strong>Mẫu 03, Mẫu 04, Mẫu 05 chỉ thực hiện 01 lần</strong> đối với cùng nội dung đơn.
+      </div>
+
+      <input type="text" id="searchBox" placeholder="Nhập từ khóa tra cứu nhanh (ví dụ: Mẫu 02, CCCD, 02 năm, đối thoại, trực tuyến, lần đầu...)" oninput="filterDocs()">
+
+      <table id="formsTable">
+        <thead>
+          <tr>
+            <th style="width:13%">Ký hiệu</th>
+            <th style="width:29%">Tên biểu mẫu / Văn bản chuẩn</th>
+            <th style="width:35%">Trường hợp áp dụng & Căn cứ điều khoản</th>
+            <th style="width:23%">Điểm khóa kiểm soát lỗi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mẫu số 01</strong><br><span class="badge b-green">Điều 5 TT 176</span></td>
+            <td><strong>Phiếu đề xuất xử lý đơn</strong></td>
+            <td>Áp dụng cho 100% đơn đủ điều kiện xử lý sau khi phân loại bản chất đơn để trình Thủ trưởng Công an đơn vị phê duyệt hướng giải quyết.</td>
+            <td>Kiểm tra đủ dấu “ĐẾN” và số Căn cước/hộ chiếu trước khi trình ký.</td>
+          </tr>
+          <tr>
+            <td><strong>Mẫu số 02</strong><br><span class="badge b-green">Điều 5 TT 176</span></td>
+            <td><strong>Phiếu chuyển đơn</strong></td>
+            <td>Chuyển đơn khiếu nại, tố cáo, kiến nghị, phản ánh không thuộc thẩm quyền giải quyết của Công an cấp xã đến cơ quan, đơn vị có thẩm quyền.</td>
+            <td>Đơn tố cáo không thuộc thẩm quyền phải chuyển trong <strong>05 ngày làm việc</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Mẫu số 03</strong><br><span class="badge b-yellow">Chỉ 01 lần</span></td>
+            <td><strong>Thông báo về việc chuyển đơn</strong></td>
+            <td>Thông báo bằng văn bản cho người gửi đơn biết đơn đã được chuyển đến đúng cơ quan có thẩm quyền giải quyết.</td>
+            <td>Áp dụng nguyên tắc <strong>chỉ thực hiện 01 lần</strong>; không gửi lặp lại nếu công dân gửi trùng đơn cũ.</td>
+          </tr>
+          <tr>
+            <td><strong>Mẫu số 04</strong><br><span class="badge b-yellow">Chỉ 01 lần</span></td>
+            <td><strong>Phiếu hướng dẫn</strong> (đơn 01 nội dung)</td>
+            <td>Hướng dẫn công dân gửi đơn khiếu nại (01 nội dung) không thuộc thẩm quyền đến đúng cơ quan, người có thẩm quyền giải quyết.</td>
+            <td>Chỉ hướng dẫn <strong>01 lần</strong>; đã bỏ Mẫu 12, 13 cũ của TT 01/2023/TT-BCA.</td>
+          </tr>
+          <tr>
+            <td><strong>Mẫu số 05</strong><br><span class="badge b-yellow">Chỉ 01 lần</span></td>
+            <td><strong>Phiếu hướng dẫn</strong> (đơn nhiều nội dung)</td>
+            <td>Xử lý đơn chứa nhiều nội dung khác nhau (khoản 4 Điều 8, Điều 20): hướng dẫn công dân viết tách riêng từng nội dung để gửi đúng cơ quan có thẩm quyền trong <strong>05 ngày làm việc</strong>.</td>
+            <td>Nếu có nội dung <strong>tố giác tội phạm kèm chứng cứ</strong>: phải trích sao chuyển ngay Cơ quan điều tra trước!</td>
+          </tr>
+          <tr>
+            <td><strong>TT 131/2026</strong><br><span class="badge b-green">HL 01/7/2026</span></td>
+            <td><strong>Thông tư 131/2026/TT-BCA về Tiếp công dân trong CAND</strong></td>
+            <td>Thay thế TT 98/2021/TT-BCA; chuẩn hóa Địa điểm tiếp công dân, tiếp công dân trực tuyến (theo NĐ 154/2026/NĐ-CP), niêm yết lịch tiếp trước 05 ngày LV và đường dây nóng (BCA: 090.111.6789; CAT Lâm Đồng: 0263.3554.666).</td>
+            <td>Trưởng Công an cấp xã trực tiếp tiếp công dân định kỳ tối thiểu 01 ngày/tuần.</td>
+          </tr>
+          <tr>
+            <td><strong>TT 172/2026</strong><br><span class="badge b-green">HL 21/11/2026</span></td>
+            <td><strong>Thông tư 172/2026/TT-BCA về Giải quyết khiếu nại trong CAND</strong></td>
+            <td>Thay thế TT 23/2022/TT-BCA & bãi bỏ Điều 5 TT 78/2025/TT-BCA. Trưởng Công an cấp xã giải quyết KN lần đầu; Giám đốc CAT giải quyết KN lần hai.</td>
+            <td>Thụ lý: 07 ngày LV; Gửi QĐ xác minh: 05 ngày LV; Gửi QĐ giải quyết KN lần đầu / QĐ đình chỉ: <strong>03 ngày LV</strong>; Công khai: 15 ngày.</td>
+          </tr>
+          <tr>
+            <td><strong>Khoản 2 Điều 22</strong><br><span class="badge b-red">Lưu 02 năm</span></td>
+            <td><strong>Lưu trữ đơn không đủ điều kiện xử lý (TT 176/2026)</strong></td>
+            <td>Đơn không đủ điều kiện theo Điều 7 (thiếu CCCD, nặc danh không rõ chứng cứ, ủy quyền TC sai quy định, TC tiếp không có tình tiết mới).</td>
+            <td>Lập danh mục lưu trữ đúng <strong>02 năm</strong>; hết thời hạn trình Thủ trưởng đơn vị xem xét quyết định tiêu hủy.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PHÂN HỆ 4 -->
+  <div class="panel" id="panel-3">
+    <div class="card">
+      <div class="card-title">4. Chấm điểm Bản đồ cảnh báo rủi ro 05 vùng (Ngày 25 hằng tháng) & Bảng kiểm Đối thoại sớm 48h</div>
+      <div class="grid-2">
+        <div>
+          <div id="riskInputs"></div>
+        </div>
+        <div>
+          <div id="riskSummaryBox" class="result-box" style="margin-bottom:14px;"></div>
+          <div class="card" style="margin-bottom:0;background:#FAFCFB;">
+            <strong style="color:var(--green-main);display:block;margin-bottom:8px;">📋 Bảng kiểm Quy trình “Đối thoại sớm 48 giờ” tại Công an phường:</strong>
+            <label class="check-item"><input type="checkbox"> <span><strong>Chặng 1 (0 – 12 giờ):</strong> Đóng dấu “ĐẾN” & báo cáo Chỉ huy trong 02h; Tổ Tham mưu thẩm định độc lập hồ sơ gốc trong 10h tiếp theo.</span></label>
+            <label class="check-item"><input type="checkbox"> <span><strong>Chặng 2 (12 – 36 giờ):</strong> Chỉ huy CAP đối thoại theo nguyên tắc “Bốn rõ” (nghe hết ý kiến – mở công khai căn cứ – nhận thiếu sót giao tiếp nếu có – hướng dẫn tháo gỡ).</span></label>
+            <label class="check-item"><input type="checkbox"> <span><strong>Chặng 3 (36 – 48 giờ):</strong> Lập biên bản đối thoại. Nếu rút đơn tự nguyện: ban hành QĐ đình chỉ trong 03 ngày LV (Điều 18 TT 172/2026). Nếu giữ đơn: thụ lý đúng hạn 07 ngày LV.</span></label>
+            <div style="font-size:12.5px;color:var(--red-main);margin-top:6px;">
+              <strong>04 nguyên tắc nghiêm cấm:</strong> Không hợp thức hóa sai phạm nội bộ • Không ép rút đơn • Tuyệt đối không hòa giải đơn tố cáo vi phạm pháp luật (khoản 3 Điều 33 Luật Tố cáo) • Lưu đủ hồ sơ phục vụ PX05 kiểm tra.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>CÔNG AN PHƯỜNG MŨI NÉ — CÔNG AN TỈNH LÂM ĐỒNG</strong> • Địa chỉ: 349A Nguyễn Đình Chiểu, phường Mũi Né, tỉnh Lâm Đồng<br>
+  Phương châm hành động: <em>“Tâm sáng – Trí vững – Nghiệp tinh – Hành đúng”</em> • Kỷ niệm 60 năm Ngày truyền thống lực lượng Thanh tra CAND (28/5/1967 – 28/5/2027)
+</footer>
+
+<script>
+function switchTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+}
+
+function loadPreset(n) {
+  if (n === 1) {
+    ['c1','c2','c3','c4','c5'].forEach(id => document.getElementById(id).checked = true);
+    document.getElementById('pNature').value = 'kn_cap';
+  } else if (n === 2) {
+    ['c1','c2','c3','c4','c5'].forEach(id => document.getElementById(id).checked = true);
+    document.getElementById('pNature').value = 'multi_crime';
+  } else if (n === 3) {
+    ['c1','c2','c5'].forEach(id => document.getElementById(id).checked = true);
+    document.getElementById('c3').checked = false;
+    document.getElementById('c4').checked = false;
+    document.getElementById('pNature').value = 'anon_evidence';
+  } else if (n === 4) {
+    ['c1','c2','c3','c4','c5'].forEach(id => document.getElementById(id).checked = true);
+    document.getElementById('pNature').value = 'civil_out';
+  }
+  evalPetition();
+}
+
+function evalPetition() {
+  const c1 = document.getElementById('c1').checked;
+  const c2 = document.getElementById('c2').checked;
+  const c3 = document.getElementById('c3').checked;
+  const c4 = document.getElementById('c4').checked;
+  const c5 = document.getElementById('c5').checked;
+  const nat = document.getElementById('pNature').value;
+  const box = document.getElementById('petitionResult');
+
+  if (nat === 'anon_evidence') {
+    box.className = 'result-box warn';
+    box.innerHTML = `<span class="badge b-yellow">CƠ CHẾ VAN AN TOÀN PHÁP LÝ</span>
+      <h3 style="margin:8px 0 6px;color:#744210;">Đơn không đủ điều kiện thụ lý tố cáo thông thường NHƯNG CÓ CHỨNG CỨ CỤ THỂ</h3>
+      <p><strong>Căn cứ:</strong> Khoản 2 Điều 25 Luật Tố cáo 2018; Điều 7 Thông tư 129/2020/TT-BCA; Điều 7 & khoản 2 Điều 22 Thông tư 176/2026/TT-BCA.</p>
+      <p style="margin-top:6px;"><strong>Hướng xử lý chuẩn:</strong> Không thụ lý theo trình tự giải quyết tố cáo, nhưng Tổ Tham mưu phải lập báo cáo đề xuất Trưởng CAP (hoặc chuyển thông tin tham vấn <strong>Phòng Thanh tra PX05</strong>) để phục vụ <strong>kiểm tra, thanh tra nội bộ / quản lý ANTT</strong>, không bỏ lọt vi phạm.</p>`;
+    return;
+  }
+
+  if (!c1 || !c2 || !c3 || !c4 || !c5) {
+    let missing = [];
+    if (!c1) missing.push('chưa bằng tiếng Việt/thiếu bản dịch chứng thực');
+    if (!c2) missing.push('thiếu ngày tháng năm hoặc chưa đóng dấu ĐẾN');
+    if (!c3) missing.push('thiếu họ tên/địa chỉ hoặc thiếu Số Căn cước/Hộ chiếu (điểm a khoản 2 Điều 7 TT 176/2026)');
+    if (!c4) missing.push('chữ ký photo / không chính chủ');
+    if (!c5) missing.push('đơn gửi trùng nội dung đã thông báo/hướng dẫn 01 lần và không có tình tiết mới');
+    box.className = 'result-box danger';
+    box.innerHTML = `<span class="badge b-red">KHÔNG ĐỦ ĐIỀU KIỆN XỬ LÝ</span>
+      <h3 style="margin:8px 0 6px;color:var(--red-main);">Xếp lưu hồ sơ 02 năm (hoặc hướng dẫn bổ sung trực tiếp tại quầy tiếp dân)</h3>
+      <p><strong>Lý do thiếu:</strong> ${missing.join('; ')}.</p>
+      <p style="margin-top:6px;"><strong>Thao tác bắt buộc:</strong> Nếu công dân nộp trực tiếp tại 349A Nguyễn Đình Chiểu, cán bộ tiếp dân hướng dẫn bổ sung ngay (nhất là số Căn cước). Nếu gửi qua bưu chính không đủ điều kiện: vào Sổ theo dõi và <strong>lưu trữ đúng 02 năm</strong> theo khoản 2 Điều 22 TT 176/2026/TT-BCA.</p>`;
+    return;
+  }
+
+  const map = {
+    kn_cap: {
+      cls: 'result-box', badge: '<span class="badge b-green">THUỘC THẨM QUYỀN TRƯỞNG CAP</span>',
+      title: 'Đơn Khiếu nại lần đầu — Kích hoạt Đối thoại sớm 48 giờ',
+      body: `<p><strong>Căn cứ:</strong> Khoản 1 Điều 5, điểm a khoản 1 Điều 6, khoản 1 Điều 7 Thông tư 172/2026/TT-BCA; Điều 5 Thông tư 176/2026/TT-BCA.</p>
+      <p style="margin-top:6px;"><strong>Biểu mẫu & Thời hạn:</strong> Lập <strong>Mẫu số 01 (Phiếu đề xuất xử lý đơn)</strong> trình Trưởng CAP. Kích hoạt ngay <strong>Đối thoại sớm 48 giờ</strong>; thời hạn thụ lý tối đa <strong>07 ngày làm việc</strong>; gửi QĐ giải quyết KN lần đầu (hoặc QĐ đình chỉ nếu rút đơn) trong <strong>03 ngày làm việc</strong>.</p>`
+    },
+    kn_cat: {
+      cls: 'result-box warn', badge: '<span class="badge b-yellow">THẨM QUYỀN GIÁM ĐỐC CÔNG AN TỈNH</span>',
+      title: 'Đơn Khiếu nại không thuộc thẩm quyền cấp xã — Hướng dẫn 01 lần',
+      body: `<p><strong>Căn cứ:</strong> Điểm b khoản 3 Điều 5 TT 172/2026/TT-BCA; Điều 5, Điều 10 TT 176/2026/TT-BCA.</p>
+      <p style="margin-top:6px;"><strong>Biểu mẫu & Thời hạn:</strong> Lập <strong>Mẫu số 01</strong> trình Trưởng CAP và ban hành <strong>Mẫu số 04 (Phiếu hướng dẫn đơn 01 nội dung)</strong> trong vòng <strong>07 ngày làm việc</strong> hướng dẫn công dân gửi đơn đến Giám đốc Công an tỉnh Lâm Đồng (qua PX05). Lưu ý: Mẫu 04 chỉ thực hiện <strong>01 lần</strong>.</p>`
+    },
+    tc_cap: {
+      cls: 'result-box warn', badge: '<span class="badge b-red">BẢO MẬT TUYỆT ĐỐI NGƯỜI TỐ CÁO</span>',
+      title: 'Đơn Tố cáo — Kiểm tra điều kiện thụ lý & Tham vấn PX05',
+      body: `<p><strong>Căn cứ:</strong> Điều 8, Điều 24, Điều 56 Luật Tố cáo; TT 129/2020/TT-BCA; TT 176/2026/TT-BCA.</p>
+      <p style="margin-top:6px;"><strong>Biểu mẫu & Thời hạn:</strong> Lập <strong>Mẫu số 01</strong> (chế độ mật thông tin người tố cáo). Nếu thuộc thẩm quyền cấp trên (PX05/Giám đốc CAT): lập <strong>Mẫu số 02 (Phiếu chuyển đơn)</strong> + <strong>Mẫu số 03 (Thông báo chuyển đơn)</strong> trong <strong>05 ngày làm việc</strong>. Nếu thuộc thẩm quyền Trưởng CAP: kiểm tra điều kiện thụ lý trong <strong>07 ngày làm việc</strong> (phức tạp tối đa 10 ngày) và <strong>tham vấn nhanh PX05</strong> trước khi ký thụ lý/tạm đình chỉ.</p>`
+    },
+    pakn_cap: {
+      cls: 'result-box', badge: '<span class="badge b-green">THUỘC THẨM QUYỀN CÔNG AN PHƯỜNG</span>',
+      title: 'Đơn Kiến nghị, phản ánh — Giải quyết thực chất gắn Đối thoại cơ sở',
+      body: `<p><strong>Căn cứ:</strong> Điều 5, khoản 2 Điều 21 Thông tư 176/2026/TT-BCA.</p>
+      <p style="margin-top:6px;"><strong>Biểu mẫu & Thời hạn:</strong> Lập <strong>Mẫu số 01 (Phiếu đề xuất xử lý đơn)</strong>. Phân loại, thông báo xử lý ban đầu trong <strong>10 ngày làm việc</strong>; xác minh, giải quyết dứt điểm và thông báo kết quả cho công dân trong <strong>30 ngày làm việc</strong>.</p>`
+    },
+    multi_crime: {
+      cls: 'result-box danger', badge: '<span class="badge b-red">ƯU TIÊN KHẨN — ĐIỀU 20 TT 176/2026</span>',
+      title: 'Đơn nhiều nội dung có chứa TỐ GIÁC TỘI PHẠM kèm chứng cứ',
+      body: `<p><strong>Căn cứ:</strong> Khoản 4 Điều 8, Điều 20 Thông tư 176/2026/TT-BCA; Bộ luật Tố tụng hình sự.</p>
+      <p style="margin-top:6px;"><strong>Thao tác bắt buộc 02 bước song hành:</strong><br>
+      1. <strong>Trích sao chuyển NGAY</strong> phần nội dung và tài liệu tố giác tội phạm đến bộ phận tiếp nhận tin báo, tố giác tội phạm / Cơ quan CSĐT có thẩm quyền xử lý theo tố tụng hình sự.<br>
+      2. Đối với các nội dung hành chính còn lại: ban hành <strong>Mẫu số 05 (Phiếu hướng dẫn đơn nhiều nội dung)</strong> trong vòng <strong>05 ngày làm việc</strong> (chỉ thực hiện 01 lần) hướng dẫn công dân tách riêng từng đơn.</p>`
+    },
+    multi_normal: {
+      cls: 'result-box warn', badge: '<span class="badge b-yellow">ĐƠN NHIỀU NỘI DUNG — MẪU SỐ 05</span>',
+      title: 'Hướng dẫn tách đơn theo khoản 4 Điều 8 & Điều 20 TT 176/2026/TT-BCA',
+      body: `<p><strong>Biểu mẫu & Thời hạn:</strong> Lập <strong>Mẫu số 01</strong> trình ký và ban hành <strong>Mẫu số 05 (Phiếu hướng dẫn đơn nhiều nội dung)</strong> trong thời hạn <strong>05 ngày làm việc</strong> hướng dẫn công dân viết tách từng nội dung khiếu nại, tố cáo, kiến nghị gửi đúng cơ quan có thẩm quyền (áp dụng quy tắc <strong>01 lần</strong>).</p>`
+    },
+    civil_out: {
+      cls: 'result-box warn', badge: '<span class="badge b-yellow">KHÔNG THUỘC THẨM QUYỀN CAND</span>',
+      title: 'Chuyển đơn / Hướng dẫn đến UBND phường hoặc Tòa án nhân dân',
+      body: `<p><strong>Căn cứ:</strong> Điều 5, Điều 10, Điều 17 Thông tư 176/2026/TT-BCA + Cơ chế phối hợp 03 đầu mối tại phường.</p>
+      <p style="margin-top:6px;"><strong>Biểu mẫu & Thời hạn:</strong> Lập <strong>Mẫu số 01</strong>; tùy loại đơn ban hành <strong>Mẫu số 04 (Phiếu hướng dẫn)</strong> hoặc <strong>Mẫu số 02 (Phiếu chuyển đơn) kèm Mẫu số 03 (Thông báo chuyển đơn)</strong> gửi UBND phường Mũi Né trong <strong>05–07 ngày làm việc</strong> (chỉ thực hiện 01 lần); đồng thời nắm tình hình ANTT phòng ngừa phát sinh xô xát tại cơ sở.</p>`
+    }
+  };
+  const r = map[nat];
+  box.className = r.cls;
+  box.innerHTML = `${r.badge}<h3 style="margin:8px 0 6px;">${r.title}</h3>${r.body}`;
+}
+
+function addWorkingDays(startDate, days, holidays) {
+  let d = new Date(startDate.getTime());
+  let added = 0;
+  const total = days + holidays;
+  while (added < total) {
+    d.setDate(d.getDate() + 1);
+    const dow = d.getDay();
+    if (dow !== 0 && dow !== 6) added++;
+  }
+  return d;
+}
+
+function addCalendarDays(startDate, days) {
+  let d = new Date(startDate.getTime());
+  d.setDate(d.getDate() + days);
+  while (d.getDay() === 0 || d.getDay() === 6) {
+    d.setDate(d.getDate() + 1);
+  }
+  return d;
+}
+
+function fmtDate(d) {
+  const days = ['CN','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  return `${days[d.getDay()]}, ${dd}/${mm}/${d.getFullYear()}`;
+}
+
+function calcDeadlines() {
+  const val = document.getElementById('arrivalDate').value;
+  if (!val) return;
+  const start = new Date(val + 'T00:00:00');
+  const hol = parseInt(document.getElementById('holidayCount').value || '0', 10);
+
+  const items = [
+    { label: '03 ngày làm việc', desc: 'Gửi Quyết định giải quyết khiếu nại lần đầu; gửi Quyết định tạm đình chỉ / đình chỉ giải quyết khiếu nại (TT 172/2026/TT-BCA).', warn: addWorkingDays(start, 1, hol), due: addWorkingDays(start, 3, hol) },
+    { label: '05 ngày làm việc', desc: 'Xử lý đơn có nhiều nội dung khác nhau (khoản 4 Điều 8 TT 176/2026 - Mẫu 05); chuyển đơn tố cáo không thuộc thẩm quyền (Mẫu 02 + Mẫu 03); gửi QĐ xác minh KN.', warn: addWorkingDays(start, 3, hol), due: addWorkingDays(start, 5, hol) },
+    { label: '07 ngày làm việc', desc: 'Xử lý, thụ lý đơn khiếu nại lần đầu; kiểm tra điều kiện thụ lý tố cáo; thông báo kết quả xử lý đơn do cơ quan Quốc hội, ĐBQH, HĐND, Ban Tiếp công dân chuyển đến (khoản 1 Điều 21 TT 176/2026).', warn: addWorkingDays(start, 5, hol), due: addWorkingDays(start, 7, hol) },
+    { label: '10 ngày làm việc', desc: 'Phân loại, thông báo xử lý ban đầu đơn kiến nghị, phản ánh; thời hạn tối đa kiểm tra điều kiện thụ lý tố cáo vụ việc phức tạp phải xác minh nhiều nơi.', warn: addWorkingDays(start, 8, hol), due: addWorkingDays(start, 10, hol) },
+    { label: '15 ngày (lịch)', desc: 'Thông báo kết quả xử lý/giải quyết cho cơ quan, tổ chức, cá nhân có thẩm quyền chuyển đơn khác; công khai quyết định giải quyết khiếu nại (Điều 24 TT 172/2026).', warn: addCalendarDays(start, 13), due: addCalendarDays(start, 15) },
+    { label: '30 ngày làm việc', desc: 'Giải quyết dứt điểm và thông báo kết quả đối với đơn kiến nghị, phản ánh thuộc thẩm quyền (khoản 2 Điều 21 TT 176/2026); song hành mốc 30 ngày thụ lý giải quyết KN lần đầu / tố cáo.', warn: addWorkingDays(start, 28, hol), due: addWorkingDays(start, 30, hol) }
+  ];
+
+  document.getElementById('deadlineSummary').innerHTML = `
+    <span class="badge b-green">ĐÃ TÍNH LỊCH TỰ ĐỘNG</span>
+    <h3 style="margin:6px 0 4px;">Ngày đóng dấu “ĐẾN”: ${fmtDate(start)} ${hol > 0 ? '(Đã cộng bù ' + hol + ' ngày nghỉ Lễ/Tết)' : ''}</h3>
+    <p style="font-size:13.5px;">Mốc gần nhất cần hoàn tất kiểm tra phân loại đơn nhiều nội dung / chuyển đơn tố cáo (05 ngày LV): <strong>${fmtDate(items[1].due)}</strong> • Mốc thụ lý khiếu nại (07 ngày LV): <strong>${fmtDate(items[2].due)}</strong>.</p>`;
+
+  document.getElementById('deadlineTableBody').innerHTML = items.map(it => `
+    <tr>
+      <td><strong>${it.label}</strong></td>
+      <td>${it.desc}</td>
+      <td style="color:#975A16;font-weight:600;">⏰ ${fmtDate(it.warn)}</td>
+      <td style="color:var(--red-main);font-weight:700;">📌 ${fmtDate(it.due)}</td>
+    </tr>`).join('');
+}
+
+function filterDocs() {
+  const q = document.getElementById('searchBox').value.toLowerCase();
+  document.querySelectorAll('#formsTable tbody tr').forEach(tr => {
+    tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+const riskZones = [
+  { name: 'Vùng 1: Quản lý cư trú & khai báo lưu trú người nước ngoài', score: 1, hard: false, hardLbl: 'Có hồ sơ trễ hạn không lý do hoặc KN quyết định xử phạt lưu trú' },
+  { name: 'Vùng 2: Xử phạt vi phạm hành chính (XLVPHC)', score: 2, hard: false, hardLbl: 'Có QĐ xử phạt phải hủy/sửa hoặc quá thời hiệu xử phạt' },
+  { name: 'Vùng 3: Tiếp nhận tin báo, tố giác & phân loại xử lý đơn', score: 1, hard: false, hardLbl: 'Sót không vào sổ / dùng Mẫu 12-13 cũ / chậm chuyển tố giác tội phạm' },
+  { name: 'Vùng 4: Trật tự đô thị, PCCC & cơ sở kinh doanh có điều kiện', score: 3, hard: false, hardLbl: '≥02 phản ánh kiểm tra thiếu biên bản hoặc điểm nóng tiếng ồn tái diễn' },
+  { name: 'Vùng 5: Lễ tiết, tác phong, trực ban, tiếp dân & kê khai tài sản', score: 0, hard: false, hardLbl: 'Có phản ánh tiêu cực qua đường dây nóng hoặc chậm công khai TSTN' }
+];
+
+function renderRisks() {
+  const wrap = document.getElementById('riskInputs');
+  wrap.innerHTML = riskZones.map((z, i) => {
+    const level = (z.hard || z.score >= 6) ? 'red' : (z.score >= 3 ? 'yellow' : 'green');
+    const bCls = level === 'red' ? 'b-red' : (level === 'yellow' ? 'b-yellow' : 'b-green');
+    const bTxt = level === 'red' ? 'ĐỎ • Kiểm tra 100% trong 24h' : (level === 'yellow' ? 'VÀNG • Rà soát 30% trong 72h' : 'XANH • Ổn định (xác suất 10%)');
+    return `<div class="risk-row">
+      <div class="risk-head">
+        <strong>${z.name}</strong>
+        <span class="badge ${bCls}">${bTxt} (${z.score}/10đ)</span>
+      </div>
+      <input type="range" min="0" max="10" value="${z.score}" style="width:100%" oninput="updateRisk(${i}, this.value)">
+      <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;margin-top:4px;color:var(--muted);">
+        <input type="checkbox" ${z.hard ? 'checked' : ''} onchange="updateHard(${i}, this.checked)">
+        <span>Phát sinh vi phạm cần kiểm tra ngay: ${z.hardLbl}</span>
+      </label>
+    </div>`;
+  }).join('');
+
+  let reds = 0, yellows = 0;
+  riskZones.forEach(z => {
+    if (z.hard || z.score >= 6) reds++;
+    else if (z.score >= 3) yellows++;
+  });
+  const sBox = document.getElementById('riskSummaryBox');
+  if (reds > 0) {
+    sBox.className = 'result-box danger';
+    sBox.innerHTML = `<span class="badge b-red">BÁO ĐỘNG ĐỎ (${reds} VÙNG ĐỎ, ${yellows} VÙNG VÀNG)</span>
+      <h3 style="margin:8px 0 6px;color:var(--red-main);">Kích hoạt Tổ tự kiểm tra đột xuất trong 24 giờ</h3>
+      <p>Phó Trưởng Công an phường phụ trách chủ trì rà soát 100% hồ sơ 30 ngày gần nhất của vùng Đỏ; xác định rõ trách nhiệm cá nhân, khắc phục ngay và gắn điểm thi đua tháng.</p>`;
+  } else if (yellows > 0) {
+    sBox.className = 'result-box warn';
+    sBox.innerHTML = `<span class="badge b-yellow">CẢNH BÁO SỚM (${yellows} VÙNG VÀNG, 0 VÙNG ĐỎ)</span>
+      <h3 style="margin:8px 0 6px;color:#744210;">Kiểm tra chéo 30% hồ sơ trong 72 giờ & nhắc tại giao ban tuần</h3>
+      <p>Tổ Tham mưu tổng hợp phối hợp Tổ nghiệp vụ chấn chỉnh ngay từ khi sai sót còn ở mức kỹ thuật/giao tiếp, ngăn chặn chuyển hóa thành khiếu nại.</p>`;
+  } else {
+    sBox.className = 'result-box';
+    sBox.innerHTML = `<span class="badge b-green">AN TOÀN CÔNG VỤ (5/5 VÙNG XANH)</span>
+      <h3 style="margin:8px 0 6px;color:var(--green-main);">Hệ miễn dịch cơ sở vận hành ổn định</h3>
+      <p>Duy trì hậu kiểm xác suất 10% hồ sơ hằng tháng, giữ vững mục tiêu “0 đơn tố cáo • 0 CBCS vi phạm kỷ luật • 100% đơn xử lý đúng hạn”.</p>`;
+  }
+}
+function updateRisk(i, v) { riskZones[i].score = parseInt(v, 10); renderRisks(); }
+function updateHard(i, c) { riskZones[i].hard = c; renderRisks(); }
+
+document.getElementById('arrivalDate').valueAsDate = new Date();
+evalPetition();
+calcDeadlines();
+renderRisks();
+</script>
+</body>
+</html>
