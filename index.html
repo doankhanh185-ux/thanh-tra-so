@@ -683,6 +683,8 @@
     .author-badge { text-align: left; width: 100%; }
     header h1 { font-size: 20px; }
     .a4-paper { padding: 18px 16px; font-size: 13px; }
+    .ctx-pill { white-space: normal; line-height: 1.35; }
+    #scSearch { max-width: 100% !important; width: 100%; }
   }
   /* Print Mode: Print ONLY the live A4 document cleanly */
   @media print {
@@ -1064,6 +1066,7 @@
             <option value="7">Thụ lý KN lần đầu / ĐBQH chuyển (07 ngày LV)</option>
             <option value="3">Gửi QĐ giải quyết KN / Đình chỉ (03 ngày LV)</option>
             <option value="10">Phân loại PAKN / TC phức tạp (10 ngày LV)</option>
+            <option value="15c">Thông báo cơ quan khác / Công khai QĐ KN (15 ngày lịch)</option>
             <option value="30">Giải quyết PAKN / KN lần đầu (30 ngày LV)</option>
           </select>
         </div>
@@ -1896,7 +1899,33 @@ function showToast(msg) {
 }
 
 function escHtml(s) {
-  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(s || '')
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+function normSearch(s) {
+  return String(s || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'd')
+    .toLowerCase()
+    .replace(/\bmau\s+so\s+0?(\d)\b/g, 'mau 0$1')
+    .replace(/\bmau\s+(\d)\b/g, 'mau 0$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function localIsoDate(d) {
+  const dt = d || new Date();
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, '0');
+  const day = String(dt.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
 }
 
 function switchTab(idx) {
@@ -1907,13 +1936,14 @@ function switchTab(idx) {
 
 /* ---------- 1. TÌM NHANH TOÀN ỨNG DỤNG TRONG 3 GIÂY ---------- */
 function runGlobalSearch() {
-  const q = document.getElementById('globalSearch').value.trim().toLowerCase();
+  const rawQ = document.getElementById('globalSearch').value.trim();
+  const q = normSearch(rawQ);
   const dd = document.getElementById('globalDropdown');
   if (!q) { dd.classList.remove('open'); dd.innerHTML = ''; return; }
 
   const hits = [];
   SCENARIOS.forEach(s => {
-    const hay = `${s.id} ${s.title} ${s.short} ${s.catLabel} ${s.tdp} ${s.legal} ${s.forms.join(' ')}`.toLowerCase();
+    const hay = normSearch(`${s.id} ${s.title} ${s.short} ${s.catLabel} ${s.tdp} ${s.legal} ${s.forms.join(' ')}`);
     if (hay.includes(q)) {
       hits.push({
         type: 'sc', id: s.id,
@@ -1924,10 +1954,10 @@ function runGlobalSearch() {
     }
   });
   LEGAL_DOCS.forEach((d, idx) => {
-    const hay = `${d.code} ${d.name} ${d.desc} ${d.lock}`.toLowerCase();
+    const hay = normSearch(`${d.code} ${d.name} ${d.desc} ${d.lock}`);
     if (hay.includes(q)) {
       hits.push({
-        type: 'doc', id: idx, q,
+        type: 'doc', idx,
         title: `📘 ${d.code}: ${d.name}`,
         meta: d.lock,
         badge: d.tag, bCls: d.tagCls
@@ -1936,10 +1966,10 @@ function runGlobalSearch() {
   });
 
   if (hits.length === 0) {
-    dd.innerHTML = `<div class="qd-item"><div><div class="qd-title">Không thấy mục khớp “${escHtml(q)}”</div><div class="qd-meta">Thử từ khóa: tiếng ồn, lưu trú, đất đai, vượt cấp, Mẫu 05, nặc danh, 03 ngày, CCCD...</div></div></div>`;
+    dd.innerHTML = `<div class="qd-item"><div><div class="qd-title">Không thấy mục khớp “${escHtml(rawQ)}”</div><div class="qd-meta">Thử từ khóa (có dấu hoặc không dấu): tieng on, luu tru, dat dai, vuot cap, Mau 05, nac danh, 03 ngay, CCCD...</div></div></div>`;
   } else {
     dd.innerHTML = hits.slice(0, 9).map(h => `
-      <div class="qd-item" onclick="${h.type === 'sc' ? `jumpScenario('${h.id}')` : `jumpDoc('${escHtml(q)}')`}">
+      <div class="qd-item" onclick="${h.type === 'sc' ? `jumpScenario('${h.id}')` : `jumpDocByIndex(${h.idx})`}">
         <div>
           <div class="qd-title">${escHtml(h.title)}</div>
           <div class="qd-meta">${escHtml(h.meta)}</div>
@@ -1966,10 +1996,11 @@ function jumpScenario(id) {
   openScenarioDetail(id);
 }
 
-function jumpDoc(q) {
+function jumpDocByIndex(idx) {
   document.getElementById('globalDropdown').classList.remove('open');
   switchTab(5);
-  document.getElementById('docSearchBox').value = q;
+  const d = LEGAL_DOCS[idx];
+  document.getElementById('docSearchBox').value = d ? d.code : '';
   filterDocs();
 }
 
@@ -1982,18 +2013,19 @@ function filterScenarios(cat, btn) {
 }
 
 function renderScenarios() {
-  const q = (document.getElementById('scSearch').value || '').trim().toLowerCase();
+  const rawQ = (document.getElementById('scSearch').value || '').trim();
+  const q = normSearch(rawQ);
   const list = SCENARIOS.filter(s => {
     if (activeCat !== 'all' && s.cat !== activeCat) return false;
     if (!q) return true;
-    const hay = `${s.id} ${s.title} ${s.short} ${s.tdp} ${s.trap} ${s.legal} ${s.forms.join(' ')}`.toLowerCase();
+    const hay = normSearch(`${s.id} ${s.title} ${s.short} ${s.tdp} ${s.trap} ${s.legal} ${s.forms.join(' ')}`);
     return hay.includes(q);
   });
 
   document.getElementById('scCountBadge').textContent = `Đang hiển thị ${list.length}/${SCENARIOS.length} tình huống thực chiến`;
   const grid = document.getElementById('scenarioGrid');
   if (!list.length) {
-    grid.innerHTML = `<div class="result-box warn" style="grid-column:1/-1;">Không có tình huống nào khớp từ khóa “${escHtml(q)}”. Anh/chị hãy xóa từ khóa hoặc chuyển sang “Tất cả (20)”.</div>`;
+    grid.innerHTML = `<div class="result-box warn" style="grid-column:1/-1;">Không có tình huống nào khớp từ khóa “${escHtml(rawQ)}”. Anh/chị hãy xóa từ khóa hoặc chuyển sang “Tất cả (20)”.</div>`;
     return;
   }
   grid.innerHTML = list.map(s => `
@@ -2090,6 +2122,9 @@ function applyScenarioToClassifier(id) {
   if (s.natureKey === 'foreign_lang') {
     document.getElementById('c1').checked = false;
   }
+  if (s.id === 'TH11') {
+    document.getElementById('c5').checked = false;
+  }
   document.getElementById('pNature').value = s.natureKey;
   const tdpShort = s.tdp.split(',')[0].trim();
   const pTdpSel = document.getElementById('pTdp');
@@ -2125,6 +2160,22 @@ function evalPetition() {
     if (!c3) missing.push('thiếu họ tên, địa chỉ hoặc thiếu Số Căn cước/Hộ chiếu (điểm a khoản 2 Điều 7 TT 176/2026)');
     if (!c4) missing.push('thiếu chữ ký/điểm chỉ gốc (hoặc ủy quyền tố cáo sai quy định)');
     if (!c5) missing.push('đơn gửi trùng lặp nội dung đã thông báo/hướng dẫn 01 lần và không có tình tiết mới');
+
+    if (nat === 'multi_crime') {
+      box.className = 'result-box danger';
+      box.innerHTML = `
+        <span class="badge b-red">KHẨN — BẮT BUỘC TRÍCH SAO TỐ GIÁC TỘI PHẠM DÙ ĐƠN THIẾU ĐIỀU KIỆN HÀNH CHÍNH</span>
+        <h3 style="margin:8px 0 6px;color:var(--red-800);">KHÔNG ĐƯỢC BỎ LỌT TỘI PHẠM (Điều 20 TT 176/2026 &amp; Bộ luật Tố tụng hình sự)</h3>
+        <p style="font-size:13.5px;"><strong>Điều kiện hành chính đang thiếu:</strong> ${missing.join('; ')}.</p>
+        <p style="font-size:13.5px;margin-top:6px;"><strong>Địa bàn phát sinh:</strong> ${escHtml(tdp)}.</p>
+        <p style="font-size:13.5px;margin-top:6px;"><strong>Thao tác bắt buộc 02 bước:</strong><br>
+        1. <strong>ƯU TIÊN TUYỆT ĐỐI:</strong> Dù phần đơn hành chính thiếu số CCCD hoặc chữ ký, phần <strong>TỐ GIÁC TỘI PHẠM kèm chứng cứ</strong> vẫn phải <strong>trích sao, bàn giao NGAY</strong> cho bộ phận tiếp nhận tin báo tội phạm / Cơ quan CSĐT Công an tỉnh Lâm Đồng xử lý theo tố tụng hình sự.<br>
+        2. Riêng các nội dung khiếu nại/kiến nghị hành chính không đủ điều kiện theo Điều 7: hướng dẫn công dân bổ sung ngay tại quầy hoặc vào sổ lưu trữ <strong>02 năm</strong> theo khoản 2 Điều 22 TT 176/2026.</p>
+        <div class="btn-row">
+          <button class="btn btn-red btn-sm" onclick="openFormFromRule('m01', 'Cơ quan Cảnh sát điều tra Công an tỉnh Lâm Đồng')">📝 Lập Phiếu đề xuất trích sao tố giác ngay</button>
+        </div>`;
+      return;
+    }
 
     box.className = 'result-box danger';
     box.innerHTML = `
@@ -2429,10 +2480,25 @@ function printCurrentForm() {
 
 function copyFormText() {
   const txt = document.getElementById('printTarget').innerText;
+  const fallbackCopy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand && document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(ok ? 'Đã sao chép toàn bộ nội dung biểu mẫu!' : 'Không thể sao chép tự động — hãy dùng nút Tải file Word (.doc).');
+    } catch (e) {
+      showToast('Trình duyệt chặn clipboard — hãy dùng nút Tải file Word (.doc).');
+    }
+  };
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => showToast('Đã sao chép toàn bộ nội dung biểu mẫu!'));
+    navigator.clipboard.writeText(txt).then(() => showToast('Đã sao chép toàn bộ nội dung biểu mẫu!')).catch(fallbackCopy);
   } else {
-    showToast('Trình duyệt chặn clipboard tự động — hãy dùng nút Tải file Word (.doc).');
+    fallbackCopy();
   }
 }
 
@@ -2448,7 +2514,9 @@ function isVnHoliday(d, useAuto) {
 function addWorkingDays(startDate, days, extraHolidays, useAutoVn) {
   let d = new Date(startDate.getTime());
   let added = 0;
-  const target = days + extraHolidays;
+  const safeExtra = Math.max(0, Math.min(30, parseInt(extraHolidays, 10) || 0));
+  const safeDays = Math.max(0, parseInt(days, 10) || 0);
+  const target = safeDays + safeExtra;
   while (added < target) {
     d.setDate(d.getDate() + 1);
     const dow = d.getDay();
@@ -2489,9 +2557,15 @@ function statusBadge(diff) {
 
 function calcDeadlines() {
   const val = document.getElementById('arrivalDate').value;
-  if (!val) return;
+  if (!val) {
+    document.getElementById('deadlineSummary').innerHTML = `<span class="badge b-yellow">CHƯA CHỌN NGÀY</span><p style="margin-top:6px;font-size:13.5px;">Vui lòng chọn ngày tiếp nhận &amp; đóng dấu “ĐẾN” để hệ thống tính 06 mốc thời hạn tự động.</p>`;
+    document.getElementById('deadlineTableBody').innerHTML = '';
+    return;
+  }
   const start = new Date(val + 'T00:00:00');
-  const hol = parseInt(document.getElementById('holidayCount').value || '0', 10);
+  const rawHol = parseInt(document.getElementById('holidayCount').value || '0', 10);
+  const hol = Math.max(0, Math.min(30, isNaN(rawHol) ? 0 : rawHol));
+  if (rawHol !== hol) document.getElementById('holidayCount').value = hol;
   const useVn = document.getElementById('autoVnHolidays').checked;
 
   const d48 = new Date(start.getTime() + 2 * 86400000);
@@ -2531,14 +2605,21 @@ const TRACK_KEY = 'cap_muine_offline_tracker_v2';
 function getDefaultTrackItems() {
   const today = new Date();
   const iso = (offset) => {
-    const d = new Date(today.getTime() + offset * 86400000);
-    return d.toISOString().slice(0, 10);
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+    return localIsoDate(d);
   };
   return [
-    { code: 'Đ-MN-046 (Mẫu)', days: 5, date: iso(-3), note: 'TDP 5 – Đơn nhiều nội dung (Mẫu 05)' },
-    { code: 'Đ-MN-047 (Mẫu)', days: 7, date: iso(-1), note: 'TDP 1 – KN lần đầu lưu trú (Đối thoại 48h)' },
-    { code: 'Đ-MN-048 (Mẫu)', days: 30, date: iso(-6), note: 'TDP 2 – PAKN tiếng ồn ven biển' }
+    { code: 'Đ-MN-046 (Mẫu)', days: '5', date: iso(-3), note: 'TDP 5 – Đơn nhiều nội dung (Mẫu 05)' },
+    { code: 'Đ-MN-047 (Mẫu)', days: '7', date: iso(-1), note: 'TDP 1 – KN lần đầu lưu trú (Đối thoại 48h)' },
+    { code: 'Đ-MN-048 (Mẫu)', days: '30', date: iso(-6), note: 'TDP 2 – PAKN tiếng ồn ven biển' }
   ];
+}
+
+function calcTrackDue(dateStr, daysSpec) {
+  const start = new Date(dateStr + 'T00:00:00');
+  if (String(daysSpec) === '15c') return { due: addCalendarDays(start, 15, true), label: '15 ngày lịch' };
+  const n = Math.max(1, parseInt(daysSpec, 10) || 5);
+  return { due: addWorkingDays(start, n, 0, true), label: `${n} ngày LV` };
 }
 
 function loadTrackItems() {
@@ -2562,12 +2643,12 @@ function renderTracker() {
     return;
   }
   tb.innerHTML = items.map((it, idx) => {
-    const due = addWorkingDays(new Date(it.date + 'T00:00:00'), it.days, 0, true);
-    const diff = diffDaysFromToday(due);
+    const info = calcTrackDue(it.date, it.days);
+    const diff = diffDaysFromToday(info.due);
     return `<tr>
       <td><strong>${escHtml(it.code)}</strong></td>
-      <td>${escHtml(it.note)}<br><span style="font-size:11.5px;color:var(--ink-500);">Nhận: ${it.date} • Hạn ${it.days} ngày LV</span></td>
-      <td style="font-weight:700;color:var(--red-800);">${fmtDate(due)}</td>
+      <td>${escHtml(it.note)}<br><span style="font-size:11.5px;color:var(--ink-500);">Nhận: ${escHtml(it.date)} • Hạn ${info.label}</span></td>
+      <td style="font-weight:700;color:var(--red-800);">${fmtDate(info.due)}</td>
       <td>${statusBadge(diff)}</td>
       <td><button class="btn btn-outline btn-sm" style="padding:2px 7px;" onclick="removeTrackItem(${idx})" title="Xóa">✕</button></td>
     </tr>`;
@@ -2576,7 +2657,7 @@ function renderTracker() {
 
 function addTrackItem() {
   const code = document.getElementById('trCode').value.trim();
-  const days = parseInt(document.getElementById('trType').value, 10);
+  const days = document.getElementById('trType').value;
   const date = document.getElementById('trDate').value;
   const note = document.getElementById('trNote').value.trim() || 'Hồ sơ theo dõi ẩn danh';
   if (!code || !date) {
@@ -2607,10 +2688,10 @@ function clearTrackItems() {
 
 function exportTrackerCSV() {
   const items = loadTrackItems();
-  const rows = [['Ma_don_an_danh', 'Ngay_nhan', 'Moc_ngay_LV', 'Han_chot', 'Ghi_chu']];
+  const rows = [['Ma_don_an_danh', 'Ngay_nhan', 'Moc_han', 'Han_chot', 'Ghi_chu']];
   items.forEach(it => {
-    const due = fmtDate(addWorkingDays(new Date(it.date + 'T00:00:00'), it.days, 0, true));
-    rows.push([it.code, it.date, it.days, due, it.note]);
+    const info = calcTrackDue(it.date, it.days);
+    rows.push([it.code, it.date, info.label, fmtDate(info.due), it.note]);
   });
   const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
   const blob = new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' });
@@ -2758,18 +2839,22 @@ function renderLegalDocs() {
 }
 
 function filterDocs() {
-  const q = (document.getElementById('docSearchBox').value || '').trim().toLowerCase();
+  const q = normSearch(document.getElementById('docSearchBox').value || '');
   document.querySelectorAll('#formsTable tbody tr').forEach(tr => {
-    tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+    tr.style.display = normSearch(tr.innerText).includes(q) ? '' : 'none';
   });
 }
 
 /* ---------- KHỞI TẠO ỨNG DỤNG ---------- */
 (function init() {
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const todayIso = localIsoDate(now);
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yyyy = now.getFullYear();
   document.getElementById('arrivalDate').value = todayIso;
   document.getElementById('fDate').value = todayIso;
   document.getElementById('trDate').value = todayIso;
+  document.getElementById('fArrivalRef').value = `Số .../ĐẾN ngày .../${mm}/${yyyy}`;
   renderScenarios();
   evalPetition();
   renderFormPreview();
