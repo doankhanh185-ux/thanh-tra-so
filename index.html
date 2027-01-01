@@ -530,25 +530,31 @@
     align-items: center;
     justify-content: center;
   }
-  /* Live A4 Document Preview */
+  /* Live A4 Document Preview — Chuẩn Nghị định 30/2020/NĐ-CP */
   .a4-shell {
-    background: #DDE5E1;
+    background: #D5DFDB;
     padding: 16px;
     border-radius: 9px;
     border: 1px solid var(--border);
-    max-height: 760px;
+    max-height: 820px;
     overflow-y: auto;
   }
   .a4-paper {
     background: #FFFFFF;
     color: #000000;
-    font-family: "Times New Roman", Georgia, serif;
-    font-size: 14px;
-    line-height: 1.5;
-    padding: 28px 32px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.16);
-    border-radius: 2px;
-    min-height: 540px;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 14pt;
+    line-height: 1.35;
+    padding: 36px 36px 40px 54px; /* Tỷ lệ chuẩn NĐ 30: Trái 3cm, Trên/Dưới/Phải 2cm */
+    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+    border-radius: 1px;
+    min-height: 620px;
+  }
+  .a4-paper .doc-form-tag {
+    text-align: right;
+    font-size: 11pt;
+    font-style: italic;
+    margin-bottom: 6px;
   }
   .a4-paper .doc-header-tbl {
     width: 100%;
@@ -558,28 +564,59 @@
   .a4-paper .doc-header-tbl td {
     border: none !important;
     background: transparent !important;
-    padding: 2px 4px;
+    padding: 0 2px;
     text-align: center;
     vertical-align: top;
-    font-size: 13px;
+    line-height: 1.25;
   }
+  .a4-paper .qh-parent { font-size: 12pt; font-weight: 400; text-transform: uppercase; }
+  .a4-paper .qh-unit { font-size: 12pt; font-weight: 700; text-transform: uppercase; }
+  .a4-paper .qh-nation { font-size: 12pt; font-weight: 700; text-transform: uppercase; }
+  .a4-paper .qh-motto { font-size: 13pt; font-weight: 700; }
+  .a4-paper .qh-line-left { border-bottom: 1px solid #000; width: 42%; margin: 3px auto 7px; }
+  .a4-paper .qh-line-right { border-bottom: 1px solid #000; width: 68%; margin: 3px auto 7px; }
+  .a4-paper .qh-so { font-size: 13pt; font-weight: 400; }
+  .a4-paper .qh-date { font-size: 13pt; font-style: italic; }
   .a4-paper .doc-title {
     text-align: center;
     font-weight: 700;
-    font-size: 16px;
-    margin: 12px 0 4px;
+    font-size: 14pt;
+    margin: 14px 0 2px;
     text-transform: uppercase;
+    line-height: 1.3;
   }
-  .a4-paper .doc-subtitle {
+  .a4-paper .doc-trichyeu {
     text-align: center;
     font-weight: 700;
-    font-size: 14px;
-    margin-bottom: 12px;
+    font-size: 14pt;
+    margin: 0 0 4px;
+    line-height: 1.3;
   }
+  .a4-paper .doc-title-line {
+    border-bottom: 1px solid #000;
+    width: 30%;
+    margin: 4px auto 12px;
+  }
+  .a4-paper .doc-kg-center {
+    text-align: center;
+    font-size: 14pt;
+    font-weight: 400;
+    margin: 8px 0 12px;
+    text-indent: 0;
+  }
+  .a4-paper .doc-kg-block {
+    margin: 8px 0 12px 46px;
+    font-size: 14pt;
+    font-weight: 400;
+    line-height: 1.38;
+  }
+  .a4-paper .doc-kg-block div { margin-bottom: 2px; }
   .a4-paper p {
     text-align: justify;
-    text-indent: 28px;
-    margin-bottom: 7px;
+    text-indent: 36px; /* ~1.27 cm chuẩn NĐ 30 */
+    margin: 0 0 8px;
+    font-size: 14pt;
+    line-height: 1.38;
   }
   .a4-paper p.no-indent { text-indent: 0; }
   .a4-paper .sig-tbl {
@@ -592,10 +629,15 @@
     background: transparent !important;
     width: 50%;
     vertical-align: top;
-    text-align: center;
-    padding: 4px;
-    font-size: 13px;
+    padding: 2px 4px;
+    line-height: 1.3;
   }
+  .a4-paper .noi-nhan-title { font-size: 12pt; font-weight: 700; font-style: italic; text-align: left; }
+  .a4-paper .noi-nhan-item { font-size: 11pt; font-weight: 400; font-style: normal; text-align: left; line-height: 1.28; }
+  .a4-paper .sig-role { font-size: 13.5pt; font-weight: 700; text-transform: uppercase; text-align: center; }
+  .a4-paper .sig-note { font-size: 12pt; font-style: italic; text-align: center; }
+  .a4-paper .sig-space { height: 64px; }
+  .a4-paper .sig-name { font-size: 14pt; font-weight: 700; text-align: center; }
   /* Tables */
   .tbl-wrap { overflow-x: auto; }
   table.data-tbl {
@@ -882,8 +924,8 @@
   <section class="panel" id="panel-2">
     <div class="card">
       <div class="card-title">
-        <span>3. Trình Tự động Sinh 07 Biểu mẫu Chuẩn Thông tư 176/2026 &amp; Đối thoại 48 giờ</span>
-        <span class="card-sub">Chuẩn thể thức Nghị định 30/2020/NĐ-CP • Xuất file Word (.doc) &amp; In A4 ngay</span>
+        <span>3. Trình Tự động Sinh 07 Biểu mẫu Chuẩn Thông tư 176/2026 &amp; Nghị định 30/2020/NĐ-CP</span>
+        <span class="card-sub">Xuất tệp Word thật (.docx) chuẩn A4 (Trái 3cm • Trên/Dưới/Phải 2cm • Times New Roman 14pt)</span>
       </div>
       <div class="grid-2-wide">
         <div>
@@ -891,31 +933,54 @@
           <select id="fType" onchange="onFormTypeChange()">
             <option value="m01">Mẫu số 01 (TT 176/2026) — Phiếu đề xuất xử lý đơn</option>
             <option value="m02">Mẫu số 02 (TT 176/2026) — Phiếu chuyển đơn</option>
-            <option value="m03">Mẫu số 03 (TT 176/2026) — Thông báo về việc chuyển đơn (Quy tắc 01 lần)</option>
+            <option value="m03">Mẫu số 03 (TT 176/2026) — Thông báo về việc chuyển đơn</option>
             <option value="m04">Mẫu số 04 (TT 176/2026) — Phiếu hướng dẫn (đơn có một nội dung)</option>
             <option value="m05">Mẫu số 05 (TT 176/2026) — Phiếu hướng dẫn (đơn có nhiều nội dung)</option>
             <option value="bb48">Biên bản Đối thoại sớm 48 giờ — Nguyên tắc “Bốn rõ” (CAP Mũi Né)</option>
             <option value="tcd">Phiếu Tiếp công dân &amp; Hướng dẫn hoàn thiện điều kiện đơn (TT 131 &amp; 176)</option>
           </select>
 
-          <div class="grid-2" style="gap:10px;margin-top:6px;">
+          <div id="formRuleNotice" class="result-box warn" style="margin-top:9px;padding:9px 12px;font-size:12.8px;"></div>
+
+          <div class="grid-2" style="gap:10px;margin-top:8px;">
             <div>
-              <label class="field-lbl">Số văn bản / Ký hiệu:</label>
+              <label class="field-lbl">Số, ký hiệu văn bản (chuẩn NĐ 30):</label>
               <input type="text" id="fDocNo" value=".../PĐX-CAPMN" oninput="renderFormPreview()">
             </div>
             <div>
-              <label class="field-lbl">Ngày lập hồ sơ:</label>
+              <label class="field-lbl">Loại đơn ghi trong nội dung:</label>
+              <select id="fPetitionKind" onchange="renderFormPreview()">
+                <option value="đơn khiếu nại">đơn khiếu nại</option>
+                <option value="đơn tố cáo">đơn tố cáo</option>
+                <option value="đơn kiến nghị, phản ánh" selected>đơn kiến nghị, phản ánh</option>
+                <option value="đơn đề nghị">đơn đề nghị</option>
+                <option value="đơn có nhiều nội dung khác nhau">đơn có nhiều nội dung khác nhau</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3" style="gap:8px;margin-top:4px;">
+            <div>
+              <label class="field-lbl">Ngày ban hành phiếu:</label>
               <input type="date" id="fDate" onchange="renderFormPreview()">
+            </div>
+            <div>
+              <label class="field-lbl">Ngày nhận đơn (dấu ĐẾN):</label>
+              <input type="date" id="fRecvDate" onchange="renderFormPreview()">
+            </div>
+            <div>
+              <label class="field-lbl">Ngày công dân viết đơn:</label>
+              <input type="date" id="fWrittenDate" onchange="renderFormPreview()">
             </div>
           </div>
 
           <div class="grid-2" style="gap:10px;margin-top:4px;">
             <div>
-              <label class="field-lbl">Số dấu “ĐẾN” &amp; Ngày nhận:</label>
-              <input type="text" id="fArrivalRef" value="Số .../ĐẾN ngày .../12/2026" oninput="renderFormPreview()">
+              <label class="field-lbl">Số dấu “ĐẾN” (Điều 6 TT 176):</label>
+              <input type="text" id="fArrivalRef" value="Số .../ĐẾN" oninput="renderFormPreview()">
             </div>
             <div>
-              <label class="field-lbl">Tổ dân phố liên quan:</label>
+              <label class="field-lbl">Địa chỉ / Tổ dân phố liên quan:</label>
               <select id="fTdp" onchange="renderFormPreview()">
                 <option value="Tổ dân phố 1, phường Mũi Né">Tổ dân phố 1 (Hàm Tiến)</option>
                 <option value="Tổ dân phố 2, phường Mũi Né">Tổ dân phố 2 (Hàm Tiến)</option>
@@ -933,16 +998,16 @@
 
           <div class="grid-2" style="gap:10px;margin-top:4px;">
             <div>
-              <label class="field-lbl">Người gửi đơn (giữ ẩn danh khi online):</label>
-              <input type="text" id="fCitizen" value="[Ông/Bà ................................]" oninput="renderFormPreview()">
+              <label class="field-lbl">Người gửi đơn (ẩn danh khi online):</label>
+              <input type="text" id="fCitizen" value="......................" oninput="renderFormPreview()">
             </div>
             <div>
               <label class="field-lbl">Số Căn cước / Hộ chiếu (Đ7 TT 176):</label>
-              <input type="text" id="fIdNo" value="[Số CCCD/Hộ chiếu: ....................]" oninput="renderFormPreview()">
+              <input type="text" id="fIdNo" value="......................" oninput="renderFormPreview()">
             </div>
           </div>
 
-          <label class="field-lbl">Cơ quan có thẩm quyền nhận chuyển / hướng dẫn (áp dụng Mẫu 02, 03, 04, 05):</label>
+          <label class="field-lbl">Cơ quan có thẩm quyền nhận chuyển / hướng dẫn (Mẫu 02, 03, 04, 05):</label>
           <select id="fTargetAgency" onchange="renderFormPreview()">
             <option value="Ủy ban nhân dân phường Mũi Né, tỉnh Lâm Đồng">Ủy ban nhân dân phường Mũi Né, tỉnh Lâm Đồng (Đất đai, TTĐT, xây dựng)</option>
             <option value="Giám đốc Công an tỉnh Lâm Đồng (qua Phòng Thanh tra - PX05)">Giám đốc Công an tỉnh Lâm Đồng (qua Phòng Thanh tra - PX05)</option>
@@ -951,36 +1016,45 @@
             <option value="Trưởng Công an phường Mũi Né, tỉnh Lâm Đồng">Trưởng Công an phường Mũi Né (Thụ lý thuộc thẩm quyền CAP)</option>
           </select>
 
-          <label class="field-lbl">Tóm tắt nội dung đơn / vụ việc (không ghi tên thật khi trình diễn trực tuyến):</label>
-          <textarea id="fSummary" oninput="renderFormPreview()">Phản ánh về tình trạng cơ sở kinh doanh dịch vụ ăn uống, giải trí ven biển mở nhạc quá giờ quy định sau 22 giờ gây ảnh hưởng đến sinh hoạt của các hộ dân và du khách lưu trú trên tuyến đường Nguyễn Đình Chiểu.</textarea>
+          <label class="field-lbl">Tóm tắt nội dung đơn / vụ việc (văn phong hành chính khách quan):</label>
+          <textarea id="fSummary" oninput="renderFormPreview()">phản ánh tình trạng cơ sở kinh doanh dịch vụ ăn uống, giải trí ven biển mở nhạc công suất lớn quá 22 giờ gây ảnh hưởng đến sinh hoạt của các hộ dân và du khách lưu trú trên tuyến đường Nguyễn Đình Chiểu.</textarea>
 
-          <label class="field-lbl">Đề xuất hướng giải quyết / Nội dung hướng dẫn cụ thể:</label>
-          <textarea id="fProposal" oninput="renderFormPreview()">Đề xuất Trưởng Công an phường giao Tổ Cảnh sát khu vực chủ trì, phối hợp Tổ Tham mưu tổng hợp kiểm tra thực tế, đo kiểm và lập biên bản cam kết chấp hành quy định về an ninh, trật tự; đồng thời chủ động đối thoại sớm trong 48 giờ và thông báo kết quả giải quyết cho công dân trong thời hạn quy định tại khoản 2 Điều 21 Thông tư số 176/2026/TT-BCA.</textarea>
+          <label class="field-lbl">Đề xuất xử lý / Nội dung hướng dẫn bổ sung (dùng cho Mẫu 01, 05, Biên bản 48h, TCD):</label>
+          <textarea id="fProposal" oninput="renderFormPreview()">Giao Tổ Cảnh sát khu vực chủ trì, phối hợp Tổ Tham mưu tổng hợp kiểm tra thực tế, lập biên bản yêu cầu cơ sở ký cam kết chấp hành quy định về an ninh, trật tự; tổ chức đối thoại sớm trong 48 giờ và thông báo kết quả giải quyết cho công dân trong thời hạn quy định tại khoản 2 Điều 21 Thông tư số 176/2026/TT-BCA.</textarea>
 
-          <div class="grid-2" style="gap:10px;margin-top:4px;">
+          <div class="grid-3" style="gap:8px;margin-top:4px;">
             <div>
               <label class="field-lbl">Cán bộ đề xuất / Thư ký:</label>
-              <input type="text" id="fOfficer" value="Thiếu tá Trần Doãn Khánh — Tổ Tham mưu tổng hợp" oninput="renderFormPreview()">
+              <input type="text" id="fOfficer" value="Thiếu tá Trần Doãn Khánh" oninput="renderFormPreview()">
             </div>
             <div>
-              <label class="field-lbl">Thẩm quyền ký ban hành:</label>
+              <label class="field-lbl">Chức vụ ký ban hành:</label>
               <input type="text" id="fSigner" value="TRƯỞNG CÔNG AN PHƯỜNG" oninput="renderFormPreview()">
+            </div>
+            <div>
+              <label class="field-lbl">Họ tên người ký (tùy chọn):</label>
+              <input type="text" id="fSignerName" placeholder="Để trống nếu ký trực tiếp" oninput="renderFormPreview()">
             </div>
           </div>
 
+          <label class="check-item" style="margin-top:9px;margin-bottom:4px;">
+            <input type="checkbox" id="fShowFormTag" onchange="renderFormPreview()">
+            <span>Hiển thị ký hiệu mẫu ở góc trên bên phải (<code>Mẫu số 01–05</code>) — bỏ tích khi in văn bản chính thức ban hành gửi công dân.</span>
+          </label>
+
           <div class="btn-row">
-            <button class="btn btn-primary" onclick="downloadWordDoc()">📄 Tải file Word (.doc)</button>
+            <button class="btn btn-primary" onclick="downloadWordDoc()">📄 Tải file Word chuẩn (.docx)</button>
             <button class="btn btn-gold" onclick="printCurrentForm()">🖨️ In trực tiếp chuẩn A4</button>
             <button class="btn btn-outline" onclick="copyFormText()">📋 Sao chép văn bản</button>
-            <button class="btn btn-outline btn-sm" onclick="resetSafePlaceholders()">🔒 Khôi phục ô ẩn danh</button>
+            <button class="btn btn-outline btn-sm" onclick="resetSafePlaceholders()">🔒 Khôi phục dấu chấm ẩn danh</button>
           </div>
           <div style="font-size:12px;color:var(--ink-500);margin-top:8px;">
-            💡 File Word (<code>.doc</code>) tải về được định dạng sẵn khổ giấy A4, lề chuẩn Nghị định 30/2020/NĐ-CP (Trái 3cm, Trên/Dưới/Phải 2cm), phông chữ Times New Roman cỡ 14pt — mở trực tiếp bằng Microsoft Word để hoàn thiện và trình ký ngay.
+            💡 Xuất <strong>tệp Word thật định dạng <code>.docx</code> (OOXML)</strong> chuẩn thể thức <strong>Nghị định 30/2020/NĐ-CP</strong>: khổ giấy A4, lề Trái 30mm / Trên 20mm / Dưới 20mm / Phải 20mm, phông <em>Times New Roman</em> (Quốc hiệu 12pt, Tiêu ngữ 13pt, Nội dung 14pt canh đều thụt đầu dòng 1,27cm, Nơi nhận 12pt/11pt), mở trực tiếp chế độ Print Layout trong Microsoft Word.
           </div>
         </div>
 
         <div>
-          <label class="field-lbl">Xem trước trực tiếp bản in chuẩn A4 (Live Preview):</label>
+          <label class="field-lbl">Xem trước trực tiếp bản in A4 chuẩn Nghị định 30/2020/NĐ-CP:</label>
           <div class="a4-shell">
             <div class="a4-paper" id="printTarget"></div>
           </div>
@@ -1125,7 +1199,7 @@
         <div>
           <div id="riskInputs"></div>
           <div class="btn-row">
-            <button class="btn btn-primary btn-sm" onclick="exportRiskReportDoc()">📄 Xuất Phiếu tự rà soát tháng (.doc)</button>
+            <button class="btn btn-primary btn-sm" onclick="exportRiskReportDoc()">📄 Xuất Phiếu tự rà soát tháng (.docx)</button>
             <button class="btn btn-outline btn-sm" onclick="resetRisks()">↺ Đặt lại mức cơ sở (06 điểm kiểm tra PX05)</button>
           </div>
         </div>
@@ -1391,7 +1465,7 @@ const SCENARIOS = [
     ],
     dialogueTip: 'Khẳng định ngay với người tố giác về cơ chế bảo mật danh tính và việc Công an tiếp nhận xử lý ngay phần dấu hiệu tội phạm.',
     formSummary: 'Đơn có nhiều nội dung khác nhau: (1) Tố giác nhóm đối tượng có dấu hiệu cưỡng đoạt tiền bãi đậu xe du lịch kèm tài liệu video; (2) Phản ánh tình trạng lấn chiếm vỉa hè kinh doanh hải sản trên tuyến Huỳnh Thúc Kháng.',
-    formProposal: 'Thực hiện song hành 02 bước theo Điều 20 Thông tư 176/2026/TT-BCA: Trích sao chuyển NGAY nội dung tố giác tội phạm và chứng cứ đến bộ phận tiếp nhận tin báo tội phạm / Cơ quan CSĐT Công an tỉnh; đồng thời ban hành Mẫu số 05 trong 05 ngày làm việc hướng dẫn tách riêng phần phản ánh trật tự đô thị.'
+    formProposal: 'Riêng đối với nội dung tố giác hành vi cưỡng đoạt tài sản kèm tài liệu, chứng cứ video, Công an phường Mũi Né đã trích sao, chuyển ngay đến Cơ quan Cảnh sát điều tra Công an tỉnh Lâm Đồng xem xét, giải quyết theo quy định của Bộ luật Tố tụng hình sự.'
   },
   {
     id: 'TH07', cat: 'ttdt', catLabel: 'Tiếng ồn & TTĐT', risk: 'Nhạy cảm', riskCls: 'b-yellow',
@@ -1531,7 +1605,7 @@ const SCENARIOS = [
     ],
     dialogueTip: 'Tách bạch rõ việc nào Công an đang giải quyết ngay cho dân và việc nào cần gửi UBND giúp người dân thấy Công an làm việc trách nhiệm, minh bạch.',
     formSummary: 'Đơn có nhiều nội dung đan xen: phản ánh bị đối tượng ném chất bẩn đe dọa tại Tổ dân phố 10, đồng thời khiếu nại quyết định thu hồi đất và tố cáo cán bộ địa chính.',
-    formProposal: 'Giao lực lượng xác minh, trích xuất camera xử lý ngay hành vi ném chất bẩn bảo vệ an toàn cho công dân; đồng thời ban hành Mẫu số 05 trong 05 ngày làm việc hướng dẫn công dân tách riêng nội dung đất đai và tố cáo cán bộ địa chính gửi cơ quan hành chính có thẩm quyền.'
+    formProposal: 'Riêng đối với nội dung phản ánh hành vi ném chất bẩn gây mất an ninh, trật tự tại Tổ dân phố 10, Công an phường Mũi Né đã cử lực lượng xác minh, xử lý theo đúng thẩm quyền để bảo đảm an toàn cho công dân.'
   },
 
   // --- NHÓM D: TỐ CÁO CBCS, NỘI BỘ, ĐƯỜNG DÂY NÓNG & NẶC DANH (4) ---
@@ -2095,6 +2169,13 @@ function applyScenarioToForm(id) {
   document.getElementById('fTargetAgency').value = s.targetAgency;
   document.getElementById('fSummary').value = s.formSummary;
   document.getElementById('fProposal').value = s.formProposal;
+  const kindMap = {
+    kn_cap: 'đơn khiếu nại', kn_cat: 'đơn khiếu nại', kn_group: 'đơn khiếu nại', kn_expired: 'đơn khiếu nại',
+    tc_cap: 'đơn tố cáo', tc_cat: 'đơn tố cáo', anon_evidence: 'đơn tố cáo', anon_empty: 'đơn tố cáo',
+    multi_crime: 'đơn có nhiều nội dung khác nhau', multi_normal: 'đơn có nhiều nội dung khác nhau',
+    civil_out: 'đơn đề nghị', pakn_cap: 'đơn kiến nghị, phản ánh', agency_transfer: 'đơn kiến nghị, phản ánh', foreign_lang: 'đơn kiến nghị, phản ánh'
+  };
+  document.getElementById('fPetitionKind').value = kindMap[s.natureKey] || 'đơn kiến nghị, phản ánh';
   updateDocNoPrefix();
   renderFormPreview();
   switchTab(2);
@@ -2222,10 +2303,22 @@ function openFormFromRule(formKey, target) {
   showToast('Đã chọn sẵn biểu mẫu và cơ quan nhận theo kết quả phân loại!');
 }
 
-/* ---------- 4. PHÂN HỆ 3: TRÌNH SINH 07 BIỂU MẪU CHUẨN NĐ 30/2020 & XUẤT WORD ---------- */
+/* ---------- 4. PHÂN HỆ 3: BIỂU MẪU CHUẨN TT 176/2026 & NGHỊ ĐỊNH 30/2020 + XUẤT .DOCX THẬT ---------- */
+const FORM_NOTICES = {
+  m01: '<strong>Mẫu số 01 (TT 176/2026/TT-BCA):</strong> Phiếu đề xuất xử lý đơn (lưu hành nội bộ trình Trưởng CAP phê duyệt). Kiểm tra đủ dấu “ĐẾN” và số Căn cước/Hộ chiếu (điểm a khoản 2 Điều 7) trước khi trình ký.',
+  m02: '<strong>Mẫu số 02 (TT 176/2026/TT-BCA):</strong> Phiếu chuyển đơn đến cơ quan có thẩm quyền. Lưu ý: đơn tố cáo không thuộc thẩm quyền phải chuyển trong <strong>05 ngày làm việc</strong> và gửi kèm <strong>Mẫu số 03</strong> cho công dân.',
+  m03: '<strong>Mẫu số 03 (TT 176/2026/TT-BCA):</strong> Thông báo về việc chuyển đơn gửi công dân. Thực hiện nghiêm quy tắc <strong>chỉ thông báo 01 lần</strong> đối với cùng một nội dung đơn.',
+  m04: '<strong>Mẫu số 04 (TT 176/2026/TT-BCA):</strong> Phiếu hướng dẫn đối với đơn có một nội dung (thay thế Mẫu 12, Mẫu 13 TT 01/2023 đã bãi bỏ). Chỉ hướng dẫn <strong>01 lần</strong> đối với cùng nội dung đơn.',
+  m05: '<strong>Mẫu số 05 (TT 176/2026/TT-BCA):</strong> Phiếu hướng dẫn đối với đơn có nhiều nội dung khác nhau (ban hành trong <strong>05 ngày làm việc</strong>, chỉ 01 lần). Nếu có tố giác tội phạm kèm chứng cứ phải trích sao chuyển NGAY Cơ quan điều tra trước!',
+  bb48: '<strong>Biên bản Đối thoại sớm 48 giờ (CAP Mũi Né):</strong> Thực hiện nguyên tắc “Bốn rõ”. Tuyệt đối không ép rút đơn, không hợp thức hóa sai phạm, không hòa giải đơn tố cáo vi phạm pháp luật (khoản 3 Điều 33 Luật Tố cáo).',
+  tcd: '<strong>Phiếu Tiếp công dân (TT 131 &amp; TT 176/2026):</strong> Dùng khi tiếp công dân trực tiếp hoặc trực tuyến (NĐ 154/2026/NĐ-CP) và hướng dẫn hoàn thiện điều kiện đơn ngay tại quầy.'
+};
+
 function onFormTypeChange() {
   const cur = document.getElementById('fDocNo').value.trim();
   if (!cur || cur.startsWith('.../')) updateDocNoPrefix();
+  const t = document.getElementById('fType').value;
+  if (t === 'm05') document.getElementById('fPetitionKind').value = 'đơn có nhiều nội dung khác nhau';
   renderFormPreview();
 }
 
@@ -2233,234 +2326,730 @@ function updateDocNoPrefix() {
   const t = document.getElementById('fType').value;
   const map = {
     m01: '.../PĐX-CAPMN', m02: '.../PC-CAPMN', m03: '.../TB-CAPMN',
-    m04: '.../PHD-CAPMN', m05: '.../PHD-CAPMN', bb48: '.../BBĐT-CAPMN', tcd: '.../PTCD-CAPMN'
+    m04: '.../PHD-CAPMN', m05: '.../PHD-CAPMN', bb48: '.../BB-CAPMN', tcd: '.../PTCD-CAPMN'
   };
   document.getElementById('fDocNo').value = map[t] || '.../CAPMN';
 }
 
 function resetSafePlaceholders() {
-  document.getElementById('fCitizen').value = '[Ông/Bà ................................]';
-  document.getElementById('fIdNo').value = '[Số CCCD/Hộ chiếu: ....................]';
+  document.getElementById('fCitizen').value = '......................';
+  document.getElementById('fIdNo').value = '......................';
   renderFormPreview();
-  showToast('Đã khôi phục chế độ ký hiệu ẩn danh an toàn!');
+  showToast('Đã khôi phục ký hiệu dấu chấm ẩn danh an toàn!');
 }
 
-function getDateParts(val) {
+/* Định dạng ngày chuẩn Nghị định 30/2020/NĐ-CP:
+   Ngày 1–9 và tháng 1–2 ghi thêm số 0 phía trước; tháng 3–12 KHÔNG ghi số 0 phía trước */
+function getDateND30(val) {
   const d = val ? new Date(val + 'T00:00:00') : new Date();
-  return {
-    dd: String(d.getDate()).padStart(2, '0'),
-    mm: String(d.getMonth() + 1).padStart(2, '0'),
-    yyyy: d.getFullYear()
-  };
+  const dayNum = d.getDate();
+  const monthNum = d.getMonth() + 1;
+  const dd = dayNum < 10 ? ('0' + dayNum) : String(dayNum);
+  const mm = monthNum <= 2 ? ('0' + monthNum) : String(monthNum);
+  const yyyy = String(d.getFullYear());
+  return { dd, mm, yyyy, full: `ngày ${dd} tháng ${mm} năm ${yyyy}`, short: `${dd}/${mm}/${yyyy}` };
 }
 
-function buildFormHtml() {
-  const t = document.getElementById('fType').value;
-  const docNo = escHtml(document.getElementById('fDocNo').value);
-  const dt = getDateParts(document.getElementById('fDate').value);
-  const arrRef = escHtml(document.getElementById('fArrivalRef').value);
-  const tdp = escHtml(document.getElementById('fTdp').value);
-  const citizen = escHtml(document.getElementById('fCitizen').value);
-  const idNo = escHtml(document.getElementById('fIdNo').value);
-  const target = escHtml(document.getElementById('fTargetAgency').value);
-  const summary = escHtml(document.getElementById('fSummary').value);
-  const proposal = escHtml(document.getElementById('fProposal').value);
-  const officer = escHtml(document.getElementById('fOfficer').value);
-  const signer = escHtml(document.getElementById('fSigner').value);
+function lcFirstClean(s) {
+  const t = String(s || '').trim();
+  if (!t) return '';
+  return t.charAt(0).toLowerCase() + t.slice(1);
+}
 
-  const header = `
-    <table class="doc-header-tbl">
-      <tr>
-        <td style="width:45%;">
-          <div>CÔNG AN TỈNH LÂM ĐỒNG</div>
-          <div><strong>CÔNG AN PHƯỜNG MŨI NÉ</strong></div>
-          <div style="border-bottom:1px solid #000;width:90px;margin:3px auto 5px;"></div>
-          <div>Số: ${docNo}</div>
-        </td>
-        <td style="width:55%;">
-          <div><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong></div>
-          <div><strong>Độc lập – Tự do – Hạnh phúc</strong></div>
-          <div style="border-bottom:1px solid #000;width:140px;margin:3px auto 5px;"></div>
-          <div><em>Mũi Né, ngày ${dt.dd} tháng ${dt.mm} năm ${dt.yyyy}</em></div>
-        </td>
-      </tr>
-    </table>`;
+function getFormModel() {
+  const t = document.getElementById('fType').value;
+  const docNo = (document.getElementById('fDocNo').value || '.../CAPMN').trim();
+  const kind = document.getElementById('fPetitionKind').value || 'đơn kiến nghị, phản ánh';
+  const dt = getDateND30(document.getElementById('fDate').value);
+  const rdt = getDateND30(document.getElementById('fRecvDate').value || document.getElementById('fDate').value);
+  const wdt = getDateND30(document.getElementById('fWrittenDate').value || document.getElementById('fRecvDate').value || document.getElementById('fDate').value);
+  const arrRef = (document.getElementById('fArrivalRef').value || 'Số .../ĐẾN').trim();
+  const tdp = document.getElementById('fTdp').value || 'Tổ dân phố 1, phường Mũi Né';
+  const addrFull = `${tdp}, tỉnh Lâm Đồng`;
+  const citizen = (document.getElementById('fCitizen').value || '......................').trim();
+  const idNo = (document.getElementById('fIdNo').value || '......................').trim();
+  const target = document.getElementById('fTargetAgency').value || 'Ủy ban nhân dân phường Mũi Né, tỉnh Lâm Đồng';
+  const summaryRaw = (document.getElementById('fSummary').value || '').trim();
+  const proposalRaw = (document.getElementById('fProposal').value || '').trim();
+  const officer = (document.getElementById('fOfficer').value || 'Thiếu tá Trần Doãn Khánh').trim();
+  const signer = (document.getElementById('fSigner').value || 'TRƯỞNG CÔNG AN PHƯỜNG').trim().toUpperCase();
+  const signerName = (document.getElementById('fSignerName').value || '').trim();
+  const showTag = document.getElementById('fShowFormTag').checked;
+
+  const base = {
+    type: t, docNo, dt, showTag,
+    formTag: '',
+    title: '',
+    trichYeu: '',
+    kgMode: 'block', // 'center' | 'block' | 'none'
+    kgLines: [],
+    paragraphs: [], // { runs: [{text, bold, italic}], noIndent, align }
+    footerMode: 'official', // 'official' | 'proposal' | 'minutes'
+    noiNhan: [],
+    leftSigTitle: '',
+    leftSigNote: '',
+    rightSigTitle: signer,
+    rightSigNote: '',
+    rightSigName: signerName,
+    extraCenterSig: ''
+  };
 
   if (t === 'm01') {
-    return header + `
-      <div style="text-align:right;font-size:12px;font-style:italic;margin-bottom:4px;">Mẫu số 01 ban hành kèm theo Thông tư số 176/2026/TT-BCA</div>
-      <div class="doc-title">PHIẾU ĐỀ XUẤT XỬ LÝ ĐƠN</div>
-      <div class="doc-subtitle">Kính gửi: Đồng chí Trưởng Công an phường Mũi Né</div>
-      <p><strong>1. Thông tin tiếp nhận đơn:</strong> Đơn vào sổ dấu “ĐẾN” ${arrRef}. Người gửi đơn: ${citizen}; Giấy tờ định danh (theo điểm a khoản 2 Điều 7 Thông tư số 176/2026/TT-BCA): ${idNo}; Địa chỉ liên quan: ${tdp}, tỉnh Lâm Đồng.</p>
-      <p><strong>2. Kiểm tra điều kiện xử lý đơn:</strong> Đã kiểm tra đối chiếu 05 điều kiện theo Điều 6 và Điều 7 Thông tư số 176/2026/TT-BCA ngày 30/10/2026 của Bộ trưởng Bộ Công an (tiếng Việt, ngày tháng viết đơn, thông tin họ tên – địa chỉ – số Căn cước/Hộ chiếu, chữ ký trực tiếp, không trùng lặp đơn đã hướng dẫn 01 lần).</p>
-      <p><strong>3. Tóm tắt nội dung đơn:</strong> ${summary}</p>
-      <p><strong>4. Căn cứ pháp lý và đề xuất xử lý:</strong> Căn cứ Thông tư số 176/2026/TT-BCA và Thông tư số 172/2026/TT-BCA của Bộ trưởng Bộ Công an, Tổ Tham mưu tổng hợp kính đề xuất đồng chí Trưởng Công an phường xem xét, phê duyệt hướng giải quyết như sau: ${proposal}</p>
-      <table class="sig-tbl">
-        <tr>
-          <td><strong>Ý KIẾN PHÊ DUYỆT CỦA<br>${signer}</strong><br><br><br><br><em>(Ký, ghi rõ họ tên)</em></td>
-          <td><strong>CÁN BỘ ĐỀ XUẤT</strong><br><br><br><br><strong>${officer}</strong></td>
-        </tr>
-      </table>`;
+    base.formTag = 'Mẫu số 01 (TT 176/2026/TT-BCA)';
+    base.title = 'PHIẾU ĐỀ XUẤT XỬ LÝ ĐƠN';
+    base.trichYeu = '';
+    base.kgMode = 'center';
+    base.kgLines = ['Kính gửi: Đồng chí Trưởng Công an phường Mũi Né'];
+    base.paragraphs = [
+      { runs: [
+        { text: '1. Thông tin tiếp nhận đơn: ', bold: true },
+        { text: `Ngày ${rdt.dd} tháng ${rdt.mm} năm ${rdt.yyyy}, Công an phường Mũi Né tiếp nhận ${kind} đề ${wdt.full} (${arrRef}) của ông (bà) ${citizen}, số Căn cước/Hộ chiếu: ${idNo}; địa chỉ tại ${addrFull}.` }
+      ]},
+      { runs: [
+        { text: '2. Kiểm tra điều kiện và phân loại đơn: ', bold: true },
+        { text: 'Đơn bảo đảm các điều kiện xử lý theo quy định tại Điều 6 và điểm a khoản 2 Điều 7 Thông tư số 176/2026/TT-BCA ngày 30 tháng 10 năm 2026 của Bộ trưởng Bộ Công an.' }
+      ]},
+      { runs: [
+        { text: '3. Tóm tắt nội dung đơn: ', bold: true },
+        { text: summaryRaw }
+      ]},
+      { runs: [
+        { text: '4. Đề xuất hướng xử lý: ', bold: true },
+        { text: proposalRaw }
+      ]},
+      { runs: [{ text: 'Kính trình đồng chí Trưởng Công an phường xem xét, cho ý kiến chỉ đạo./.' }] }
+    ];
+    base.footerMode = 'proposal';
+    base.leftSigTitle = 'Ý KIẾN PHÊ DUYỆT CỦA\n' + signer;
+    base.leftSigNote = '';
+    base.rightSigTitle = 'CÁN BỘ ĐỀ XUẤT';
+    base.rightSigNote = '(Ký, ghi rõ họ tên)';
+    base.rightSigName = officer;
+    return base;
   }
 
   if (t === 'm02') {
-    return header + `
-      <div style="text-align:right;font-size:12px;font-style:italic;margin-bottom:4px;">Mẫu số 02 ban hành kèm theo Thông tư số 176/2026/TT-BCA</div>
-      <div class="doc-title">PHIẾU CHUYỂN ĐƠN</div>
-      <div class="doc-subtitle">Kính gửi: ${target}</div>
-      <p>Công an phường Mũi Né, Công an tỉnh Lâm Đồng nhận được đơn (${arrRef}) của công dân: ${citizen}; ${idNo}; địa chỉ tại ${tdp}, tỉnh Lâm Đồng.</p>
-      <p><strong>Nội dung đơn tóm tắt:</strong> ${summary}</p>
-      <p>Sau khi nghiên cứu nội dung đơn và căn cứ quy định của pháp luật, Thông tư số 176/2026/TT-BCA ngày 30/10/2026 của Bộ trưởng Bộ Công an quy định việc tiếp nhận, phân loại, xử lý đơn trong Công an nhân dân, Công an phường Mũi Né xét thấy nội dung đơn thuộc thẩm quyền giải quyết của Quý cơ quan.</p>
-      <p>Công an phường Mũi Né trân trọng chuyển kèm theo Phiếu này toàn bộ đơn và tài liệu liên quan (nếu có) đến ${target} để xem xét, giải quyết theo quy định của pháp luật và thông báo kết quả cho Công an phường Mũi Né phối hợp nắm tình hình an ninh, trật tự tại địa bàn./.</p>
-      <table class="sig-tbl">
-        <tr>
-          <td style="text-align:left;font-size:12px;"><strong><em>Nơi nhận:</em></strong><br>- Như trên;<br>- ${citizen} (để biết qua Mẫu 03);<br>- Phòng Thanh tra CAT (PX05) (để b/c);<br>- Lưu: VT, Tổ TMTH.</td>
-          <td><strong>${signer}</strong><br><em>(Ký, ghi rõ họ tên và đóng dấu)</em><br><br><br><br></td>
-        </tr>
-      </table>`;
+    base.formTag = 'Mẫu số 02 (TT 176/2026/TT-BCA)';
+    base.title = 'PHIẾU CHUYỂN ĐƠN';
+    base.trichYeu = 'Về việc chuyển đơn của công dân';
+    base.kgMode = 'center';
+    base.kgLines = [`Kính gửi: ${target}`];
+    base.paragraphs = [
+      { runs: [{ text: `Ngày ${rdt.dd} tháng ${rdt.mm} năm ${rdt.yyyy}, Công an phường Mũi Né nhận được ${kind} đề ${wdt.full} (${arrRef}) của ông (bà) ${citizen}, số Căn cước/Hộ chiếu: ${idNo}; địa chỉ: ${addrFull}.` }] },
+      { runs: [{ text: `Đơn có nội dung: ${lcFirstClean(summaryRaw)}` }] },
+      { runs: [{ text: `Căn cứ quy định của pháp luật và Thông tư số 176/2026/TT-BCA ngày 30 tháng 10 năm 2026 của Bộ trưởng Bộ Công an quy định việc tiếp nhận, phân loại, xử lý đơn và quản lý công tác giải quyết đơn trong Công an nhân dân, Công an phường Mũi Né chuyển đơn của ông (bà) ${citizen} (kèm theo tài liệu có liên quan, nếu có) đến ${target} để xem xét, giải quyết theo thẩm quyền và thông báo kết quả giải quyết cho Công an phường Mũi Né biết./.` }] }
+    ];
+    base.footerMode = 'official';
+    base.noiNhan = [
+      '- Như trên;',
+      `- Ông (bà) ${citizen} (để biết);`,
+      '- Phòng Thanh tra CAT (PX05) (để b/c);',
+      '- Lưu: VT, Tổ TMTH.'
+    ];
+    return base;
   }
 
   if (t === 'm03') {
-    return header + `
-      <div style="text-align:right;font-size:12px;font-style:italic;margin-bottom:4px;">Mẫu số 03 ban hành kèm theo Thông tư số 176/2026/TT-BCA</div>
-      <div class="doc-title">THÔNG BÁO VỀ VIỆC CHUYỂN ĐƠN</div>
-      <div class="doc-subtitle">Kính gửi: ${citizen} (${idNo})<br><span style="font-weight:400;">Địa chỉ: ${tdp}, tỉnh Lâm Đồng</span></div>
-      <p>Công an phường Mũi Né, Công an tỉnh Lâm Đồng đã tiếp nhận đơn của Ông/Bà (${arrRef}) có nội dung: ${summary}</p>
-      <p>Sau khi xem xét nội dung đơn theo quy định của pháp luật và Thông tư số 176/2026/TT-BCA ngày 30/10/2026 của Bộ trưởng Bộ Công an, Công an phường Mũi Né nhận thấy nội dung đơn không thuộc thẩm quyền giải quyết của Công an phường Mũi Né.</p>
-      <p>Công an phường Mũi Né đã chuyển đơn và tài liệu kèm theo của Ông/Bà đến <strong>${target}</strong> để xem xét, giải quyết theo thẩm quyền.</p>
-      <p>Công an phường Mũi Né thông báo để Ông/Bà được biết và liên hệ với cơ quan có thẩm quyền nêu trên. <em>(Lưu ý theo quy định tại Thông tư số 176/2026/TT-BCA, việc thông báo chuyển đơn chỉ thực hiện một lần đối với cùng một nội dung đơn)./.</em></p>
-      <table class="sig-tbl">
-        <tr>
-          <td style="text-align:left;font-size:12px;"><strong><em>Nơi nhận:</em></strong><br>- Như trên;<br>- Lưu: VT, Tổ TMTH.</td>
-          <td><strong>${signer}</strong><br><em>(Ký, ghi rõ họ tên và đóng dấu)</em><br><br><br><br></td>
-        </tr>
-      </table>`;
+    base.formTag = 'Mẫu số 03 (TT 176/2026/TT-BCA)';
+    base.title = 'THÔNG BÁO';
+    base.trichYeu = 'Về việc chuyển đơn của công dân';
+    base.kgMode = 'block';
+    base.kgLines = [
+      `Kính gửi: Ông (Bà) ${citizen}`,
+      `Địa chỉ: ${addrFull}`
+    ];
+    base.paragraphs = [
+      { runs: [{ text: `Ngày ${rdt.dd} tháng ${rdt.mm} năm ${rdt.yyyy}, Công an phường Mũi Né nhận được ${kind} đề ${wdt.full} (${arrRef}) của ông (bà) ${citizen}, số Căn cước/Hộ chiếu: ${idNo}.` }] },
+      { runs: [{ text: `Đơn có nội dung: ${lcFirstClean(summaryRaw)}` }] },
+      { runs: [{ text: `Căn cứ quy định của pháp luật và Thông tư số 176/2026/TT-BCA ngày 30 tháng 10 năm 2026 của Bộ trưởng Bộ Công an quy định việc tiếp nhận, phân loại, xử lý đơn và quản lý công tác giải quyết đơn trong Công an nhân dân, nội dung đơn của ông (bà) không thuộc thẩm quyền giải quyết của Công an phường Mũi Né.` }] },
+      { runs: [{ text: `Công an phường Mũi Né đã chuyển đơn và tài liệu kèm theo (nếu có) của ông (bà) đến ${target} để xem xét, giải quyết theo thẩm quyền.` }] },
+      { runs: [{ text: `Công an phường Mũi Né thông báo để ông (bà) được biết và liên hệ với cơ quan có thẩm quyền nêu trên./.` }] }
+    ];
+    base.footerMode = 'official';
+    base.noiNhan = [
+      '- Như trên;',
+      '- Lưu: VT, Tổ TMTH.'
+    ];
+    return base;
   }
 
   if (t === 'm04') {
-    return header + `
-      <div style="text-align:right;font-size:12px;font-style:italic;margin-bottom:4px;">Mẫu số 04 ban hành kèm theo Thông tư số 176/2026/TT-BCA</div>
-      <div class="doc-title">PHIẾU HƯỚNG DẪN</div>
-      <div class="doc-subtitle">(Áp dụng đối với đơn có một nội dung không thuộc thẩm quyền giải quyết)<br>Kính gửi: ${citizen} (${idNo})<br><span style="font-weight:400;">Địa chỉ: ${tdp}, tỉnh Lâm Đồng</span></div>
-      <p>Công an phường Mũi Né, Công an tỉnh Lâm Đồng nhận được đơn (${arrRef}) của Ông/Bà có nội dung: ${summary}</p>
-      <p>Căn cứ quy định của pháp luật hiện hành và Thông tư số 176/2026/TT-BCA ngày 30/10/2026 của Bộ trưởng Bộ Công an (thay thế các quy định cũ đã bãi bỏ), nội dung đơn của Ông/Bà không thuộc thẩm quyền giải quyết của Công an phường Mũi Né.</p>
-      <p>Công an phường Mũi Né hướng dẫn Ông/Bà gửi đơn đến <strong>${target}</strong> để được xem xét, giải quyết theo đúng quy định của pháp luật. ${proposal}</p>
-      <p>Công an phường Mũi Né trả lời để Ông/Bà biết và thực hiện. <em>(Theo Thông tư số 176/2026/TT-BCA, Phiếu hướng dẫn chỉ thực hiện một lần đối với cùng một nội dung đơn)./.</em></p>
-      <table class="sig-tbl">
-        <tr>
-          <td style="text-align:left;font-size:12px;"><strong><em>Nơi nhận:</em></strong><br>- Như trên;<br>- Lưu: VT, Tổ TMTH.</td>
-          <td><strong>${signer}</strong><br><em>(Ký, ghi rõ họ tên và đóng dấu)</em><br><br><br><br></td>
-        </tr>
-      </table>`;
+    base.formTag = 'Mẫu số 04 (TT 176/2026/TT-BCA)';
+    base.title = 'PHIẾU HƯỚNG DẪN';
+    base.trichYeu = 'Về việc hướng dẫn gửi đơn';
+    base.kgMode = 'block';
+    base.kgLines = [
+      `Kính gửi: Ông (Bà) ${citizen}`,
+      `Địa chỉ: ${addrFull}`
+    ];
+    base.paragraphs = [
+      { runs: [{ text: `Ngày ${rdt.dd} tháng ${rdt.mm} năm ${rdt.yyyy}, Công an phường Mũi Né nhận được ${kind} đề ${wdt.full} (${arrRef}) của ông (bà) ${citizen}, số Căn cước/Hộ chiếu: ${idNo}.` }] },
+      { runs: [{ text: `Đơn có nội dung: ${lcFirstClean(summaryRaw)}` }] },
+      { runs: [{ text: `Căn cứ quy định của pháp luật và Thông tư số 176/2026/TT-BCA ngày 30 tháng 10 năm 2026 của Bộ trưởng Bộ Công an quy định việc tiếp nhận, phân loại, xử lý đơn và quản lý công tác giải quyết đơn trong Công an nhân dân, đơn của ông (bà) không thuộc thẩm quyền giải quyết của Công an phường Mũi Né mà thuộc thẩm quyền giải quyết của ${target}.` }] },
+      { runs: [{ text: `Vì vậy, Công an phường Mũi Né hướng dẫn ông (bà) viết đơn gửi đến ${target} để được xem xét, giải quyết theo quy định của pháp luật./.` }] }
+    ];
+    base.footerMode = 'official';
+    base.noiNhan = [
+      '- Như trên;',
+      '- Lưu: VT, Tổ TMTH.'
+    ];
+    return base;
   }
 
   if (t === 'm05') {
-    return header + `
-      <div style="text-align:right;font-size:12px;font-style:italic;margin-bottom:4px;">Mẫu số 05 ban hành kèm theo Thông tư số 176/2026/TT-BCA</div>
-      <div class="doc-title">PHIẾU HƯỚNG DẪN</div>
-      <div class="doc-subtitle">(Áp dụng đối với đơn có nhiều nội dung khác nhau — Khoản 4 Điều 8, Điều 20 TT 176/2026)<br>Kính gửi: ${citizen} (${idNo})<br><span style="font-weight:400;">Địa chỉ: ${tdp}, tỉnh Lâm Đồng</span></div>
-      <p>Công an phường Mũi Né, Công an tỉnh Lâm Đồng nhận được đơn (${arrRef}) của Ông/Bà trình bày nhiều nội dung khác nhau, tóm tắt như sau: ${summary}</p>
-      <p>Căn cứ khoản 4 Điều 8 và Điều 20 Thông tư số 176/2026/TT-BCA ngày 30/10/2026 của Bộ trưởng Bộ Công an, Công an phường Mũi Né hướng dẫn Ông/Bà viết tách riêng từng nội dung đơn (khiếu nại, tố cáo, kiến nghị, phản ánh) để gửi đến đúng cơ quan, tổ chức, người có thẩm quyền giải quyết theo quy định (trong đó các nội dung liên quan thẩm quyền hành chính/tư pháp gửi đến <strong>${target}</strong>).</p>
-      <p><strong>Lưu ý xử lý song hành:</strong> ${proposal}</p>
-      <p>Phiếu hướng dẫn này được ban hành trong thời hạn 05 ngày làm việc và chỉ thực hiện một lần đối với cùng nội dung đơn theo quy định của Thông tư số 176/2026/TT-BCA./.</p>
-      <table class="sig-tbl">
-        <tr>
-          <td style="text-align:left;font-size:12px;"><strong><em>Nơi nhận:</em></strong><br>- Như trên;<br>- Lưu: VT, Tổ TMTH.</td>
-          <td><strong>${signer}</strong><br><em>(Ký, ghi rõ họ tên và đóng dấu)</em><br><br><br><br></td>
-        </tr>
-      </table>`;
+    base.formTag = 'Mẫu số 05 (TT 176/2026/TT-BCA)';
+    base.title = 'PHIẾU HƯỚNG DẪN';
+    base.trichYeu = 'Về việc tách nội dung đơn và gửi đơn đúng cơ quan có thẩm quyền';
+    base.kgMode = 'block';
+    base.kgLines = [
+      `Kính gửi: Ông (Bà) ${citizen}`,
+      `Địa chỉ: ${addrFull}`
+    ];
+    base.paragraphs = [
+      { runs: [{ text: `Ngày ${rdt.dd} tháng ${rdt.mm} năm ${rdt.yyyy}, Công an phường Mũi Né nhận được đơn đề ${wdt.full} (${arrRef}) của ông (bà) ${citizen}, số Căn cước/Hộ chiếu: ${idNo}.` }] },
+      { runs: [{ text: `Đơn trình bày nhiều nội dung khác nhau, gồm: ${lcFirstClean(summaryRaw)}` }] },
+      { runs: [{ text: `Căn cứ khoản 4 Điều 8 và Điều 20 Thông tư số 176/2026/TT-BCA ngày 30 tháng 10 năm 2026 của Bộ trưởng Bộ Công an quy định việc tiếp nhận, phân loại, xử lý đơn và quản lý công tác giải quyết đơn trong Công an nhân dân, Công an phường Mũi Né hướng dẫn ông (bà) viết tách riêng từng nội dung đơn (khiếu nại, tố cáo, kiến nghị, phản ánh) để gửi đến đúng cơ quan, tổ chức, người có thẩm quyền xem xét, giải quyết theo quy định của pháp luật (trong đó nội dung thuộc thẩm quyền hành chính, tư pháp gửi đến ${target}).` }] }
+    ];
+    if (proposalRaw) {
+      base.paragraphs.push({ runs: [{ text: proposalRaw }] });
+    }
+    base.paragraphs.push({ runs: [{ text: 'Công an phường Mũi Né hướng dẫn để ông (bà) biết, thực hiện./.' }] });
+    base.footerMode = 'official';
+    base.noiNhan = [
+      '- Như trên;',
+      '- Lưu: VT, Tổ TMTH.'
+    ];
+    return base;
   }
 
   if (t === 'bb48') {
-    return header + `
-      <div class="doc-title">BIÊN BẢN ĐỐI THOẠI SỚM TRONG 48 GIỜ</div>
-      <div class="doc-subtitle">(Thực hiện theo nguyên tắc “Bốn rõ” tại Công an phường Mũi Né, tỉnh Lâm Đồng)</div>
-      <p>Hôm nay, vào hồi .... giờ .... phút, ngày ${dt.dd} tháng ${dt.mm} năm ${dt.yyyy}, tại Trụ sở Công an phường Mũi Né (349A Nguyễn Đình Chiểu, phường Mũi Né, tỉnh Lâm Đồng), chúng tôi tiến hành buổi gặp gỡ, đối thoại trực tiếp liên quan đến đơn (${arrRef}):</p>
-      <p class="no-indent"><strong>I. THÀNH PHẦN THAM GIA ĐỐI THOẠI:</strong><br>
-      1. Đại diện Chỉ huy Công an phường chủ trì: ..............................................................<br>
-      2. Cán bộ Tổ Tham mưu tổng hợp (Thư ký): ${officer}<br>
-      3. Đại diện Tổ dân phố / Cơ quan phối hợp (nếu có): Đại diện ${tdp}<br>
-      4. Công dân / Đại diện tổ chức có đơn: ${citizen}; ${idNo}.</p>
-      <p class="no-indent"><strong>II. NỘI DUNG VỤ VIỆC VÀ KẾT QUẢ ĐỐI THOẠI THEO NGUYÊN TẮC “BỐN RÕ”:</strong></p>
-      <p><strong>1. Ý kiến trình bày của công dân:</strong> ${summary}</p>
-      <p><strong>2. Công khai hồ sơ gốc, căn cứ pháp lý và giải trình của Công an phường:</strong> Tổ Tham mưu tổng hợp đã thẩm định độc lập hồ sơ vụ việc, mở công khai đầy đủ biên bản, căn cứ pháp luật theo Thông tư số 172/2026/TT-BCA và Thông tư số 176/2026/TT-BCA; thẳng thắn trao đổi, hướng dẫn tháo gỡ cụ thể: ${proposal}</p>
-      <p><strong>3. Kết quả thống nhất sau đối thoại:</strong> [ ] Công dân đồng thuận và tự nguyện viết Đơn xin rút đơn khiếu nại (tham mưu ban hành QĐ đình chỉ trong 03 ngày làm việc theo Điều 18 TT 172/2026) &nbsp;|&nbsp; [ ] Công dân giữ nguyên nội dung đơn (chuyển thụ lý giải quyết đúng hạn 07 ngày làm việc). <em>(Cam kết không ép rút đơn, không hợp thức hóa sai phạm, không hòa giải đơn tố cáo vi phạm pháp luật).</em></p>
-      <p>Biên bản kết thúc hồi .... giờ .... phút cùng ngày, đã đọc lại cho các bên cùng nghe, thống nhất nội dung và ký tên xác nhận./.</p>
-      <table class="sig-tbl">
-        <tr>
-          <td><strong>CÔNG DÂN / NGƯỜI CÓ ĐƠN</strong><br><em>(Ký, ghi rõ họ tên)</em><br><br><br></td>
-          <td><strong>CHỦ TRÌ ĐỐI THOẠI</strong><br><em>(Ký, ghi rõ họ tên)</em><br><br><br></td>
-        </tr>
-        <tr>
-          <td colspan="2" style="padding-top:10px;"><strong>THƯ KÝ GHI BIÊN BẢN:</strong> ${officer}</td>
-        </tr>
-      </table>`;
+    base.formTag = 'Biên bản đối thoại cơ sở (CAP Mũi Né)';
+    base.title = 'BIÊN BẢN';
+    base.trichYeu = 'Về việc gặp gỡ, đối thoại trực tiếp với công dân trong 48 giờ';
+    base.kgMode = 'none';
+    base.paragraphs = [
+      { runs: [{ text: `Hôm nay, vào hồi .... giờ .... phút, ${dt.full}, tại Trụ sở Công an phường Mũi Né (349A Nguyễn Đình Chiểu, phường Mũi Né, tỉnh Lâm Đồng), chúng tôi tiến hành gặp gỡ, đối thoại trực tiếp liên quan đến ${kind} (${arrRef}, nhận ${rdt.full}).` }] },
+      { noIndent: true, align: 'left', runs: [{ text: 'I. THÀNH PHẦN THAM GIA ĐỐI THOẠI', bold: true }] },
+      { noIndent: true, align: 'left', runs: [{ text: '1. Đại diện Chỉ huy Công an phường chủ trì: ............................' }] },
+      { noIndent: true, align: 'left', runs: [{ text: `2. Cán bộ Tổ Tham mưu tổng hợp (Thư ký): ${officer}` }] },
+      { noIndent: true, align: 'left', runs: [{ text: `3. Đại diện Tổ dân phố / Cơ quan phối hợp (nếu có): Đại diện ${tdp}` }] },
+      { noIndent: true, align: 'left', runs: [{ text: `4. Công dân / Người có đơn: Ông (Bà) ${citizen}; số Căn cước/Hộ chiếu: ${idNo}; địa chỉ: ${addrFull}.` }] },
+      { noIndent: true, align: 'left', runs: [{ text: 'II. NỘI DUNG VÀ KẾT QUẢ ĐỐI THOẠI', bold: true }] },
+      { runs: [{ text: '1. Ý kiến trình bày của công dân: ', bold: true }, { text: summaryRaw }] },
+      { runs: [{ text: '2. Công khai hồ sơ gốc, căn cứ pháp lý và giải trình của Công an phường: ', bold: true }, { text: `Tổ Tham mưu tổng hợp đã thẩm định độc lập hồ sơ vụ việc, thông tin công khai căn cứ pháp luật theo Thông tư số 172/2026/TT-BCA, Thông tư số 176/2026/TT-BCA và trao đổi phương án giải quyết: ${proposalRaw}` }] },
+      { runs: [{ text: '3. Kết quả thống nhất sau đối thoại: ', bold: true }, { text: '[ ] Công dân đồng thuận, tự nguyện viết đơn xin rút khiếu nại (tham mưu ban hành Quyết định đình chỉ trong 03 ngày làm việc theo Điều 18 Thông tư số 172/2026/TT-BCA)   [ ] Công dân giữ nguyên nội dung đơn (thụ lý giải quyết đúng thời hạn 07 ngày làm việc).' }] },
+      { runs: [{ text: 'Biên bản kết thúc vào hồi .... giờ .... phút cùng ngày, đã đọc lại cho các bên cùng nghe, thống nhất nội dung và ký tên xác nhận./.' }] }
+    ];
+    base.footerMode = 'minutes';
+    base.leftSigTitle = 'CÔNG DÂN / NGƯỜI CÓ ĐƠN';
+    base.leftSigNote = '(Ký, ghi rõ họ tên)';
+    base.rightSigTitle = 'CHỦ TRÌ ĐỐI THOẠI';
+    base.rightSigNote = '(Ký, ghi rõ họ tên)';
+    base.rightSigName = signerName;
+    base.extraCenterSig = `THƯ KÝ GHI BIÊN BẢN: ${officer}`;
+    return base;
   }
 
-  // tcd: Phiếu Tiếp công dân & Hướng dẫn hoàn thiện điều kiện đơn
-  return header + `
-    <div class="doc-title">PHIẾU TIẾP CÔNG DÂN &amp; HƯỚNG DẪN HOÀN THIỆN ĐƠN</div>
-    <div class="doc-subtitle">(Áp dụng theo Nghị định 154/2026/NĐ-CP, Thông tư 131/2026 &amp; Thông tư 176/2026/TT-BCA)</div>
-    <p>Hôm nay, vào hồi .... giờ .... phút, ngày ${dt.dd} tháng ${dt.mm} năm ${dt.yyyy}, tại Địa điểm Tiếp công dân Công an phường Mũi Né (349A Nguyễn Đình Chiểu, phường Mũi Né, tỉnh Lâm Đồng) — Hình thức: [ ] Trực tiếp &nbsp;|&nbsp; [ ] Trực tuyến:</p>
-    <p class="no-indent"><strong>1. Cán bộ tiếp công dân:</strong> ${officer}<br>
-    <strong>2. Công dân đến trình bày:</strong> ${citizen}; ${idNo}; Địa chỉ: ${tdp}, tỉnh Lâm Đồng.<br>
-    <strong>3. Tóm tắt nội dung trình bày / kiến nghị:</strong> ${summary}</p>
-    <p><strong>4. Kết quả kiểm tra 05 điều kiện đơn &amp; hướng dẫn tại chỗ:</strong> Đã giải thích rõ quy định tại Điều 7 Thông tư số 176/2026/TT-BCA (yêu cầu tiếng Việt/bản dịch chứng thực, ngày viết đơn, họ tên – địa chỉ – số Căn cước/Hộ chiếu, chữ ký gốc) và thẩm quyền giải quyết theo mô hình Công an địa phương 02 cấp: ${proposal}</p>
-    <p><strong>5. Kênh hỗ trợ &amp; Đường dây nóng niêm yết công khai:</strong> Thanh tra Công an tỉnh Lâm Đồng (PX05): 0263.3554.666 • Thanh tra Bộ Công an: 090.111.6789.</p>
-    <table class="sig-tbl">
+  // tcd: Phiếu Tiếp công dân
+  base.formTag = 'Phiếu Tiếp công dân (TT 131 & TT 176/2026)';
+  base.title = 'PHIẾU TIẾP CÔNG DÂN';
+  base.trichYeu = 'Về việc tiếp nhận và hướng dẫn hoàn thiện điều kiện xử lý đơn';
+  base.kgMode = 'none';
+  base.paragraphs = [
+    { runs: [{ text: `Vào hồi .... giờ .... phút, ${dt.full}, tại Địa điểm Tiếp công dân Công an phường Mũi Né (349A Nguyễn Đình Chiểu, phường Mũi Né, tỉnh Lâm Đồng) — Hình thức tiếp: [ ] Trực tiếp   [ ] Trực tuyến (theo Nghị định số 154/2026/NĐ-CP và Thông tư số 131/2026/TT-BCA).` }] },
+    { noIndent: true, runs: [{ text: '1. Cán bộ tiếp công dân: ', bold: true }, { text: officer }] },
+    { noIndent: true, runs: [{ text: '2. Công dân đến trình bày: ', bold: true }, { text: `Ông (Bà) ${citizen}; số Căn cước/Hộ chiếu: ${idNo}; địa chỉ: ${addrFull}.` }] },
+    { runs: [{ text: '3. Nội dung trình bày, kiến nghị: ', bold: true }, { text: summaryRaw }] },
+    { runs: [{ text: '4. Hướng dẫn tại chỗ và kết quả tiếp nhận: ', bold: true }, { text: `Đã đối chiếu 05 điều kiện xử lý đơn theo Điều 6, điểm a khoản 2 Điều 7 Thông tư số 176/2026/TT-BCA và hướng dẫn cụ thể: ${proposalRaw}` }] },
+    { runs: [{ text: 'Đường dây nóng tiếp nhận phản ánh: Phòng Thanh tra Công an tỉnh Lâm Đồng (PX05): 0263.3554.666; Thanh tra Bộ Công an: 090.111.6789./.' }] }
+  ];
+  base.footerMode = 'minutes';
+  base.leftSigTitle = 'CÔNG DÂN';
+  base.leftSigNote = '(Ký, ghi rõ họ tên)';
+  base.rightSigTitle = 'CÁN BỘ TIẾP CÔNG DÂN';
+  base.rightSigNote = '(Ký, ghi rõ họ tên)';
+  base.rightSigName = officer;
+  return base;
+}
+
+function renderRunsHtml(runs) {
+  return runs.map(r => {
+    let s = escHtml(r.text);
+    if (r.bold) s = `<strong>${s}</strong>`;
+    if (r.italic) s = `<em>${s}</em>`;
+    return s;
+  }).join('');
+}
+
+function buildFormHtml() {
+  const m = getFormModel();
+  let html = '';
+  if (m.showTag && m.formTag) {
+    html += `<div class="doc-form-tag">${escHtml(m.formTag)}</div>`;
+  }
+  html += `
+    <table class="doc-header-tbl">
       <tr>
-        <td><strong>CÔNG DÂN</strong><br><em>(Ký, ghi rõ họ tên)</em><br><br><br></td>
-        <td><strong>CÁN BỘ TIẾP CÔNG DÂN</strong><br><em>(Ký, ghi rõ họ tên)</em><br><br><br><strong>${officer}</strong></td>
+        <td style="width:43%;">
+          <div class="qh-parent">CÔNG AN TỈNH LÂM ĐỒNG</div>
+          <div class="qh-unit">CÔNG AN PHƯỜNG MŨI NÉ</div>
+          <div class="qh-line-left"></div>
+          <div class="qh-so">Số: ${escHtml(m.docNo)}</div>
+        </td>
+        <td style="width:57%;">
+          <div class="qh-nation">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+          <div class="qh-motto">Độc lập - Tự do - Hạnh phúc</div>
+          <div class="qh-line-right"></div>
+          <div class="qh-date">Mũi Né, ${escHtml(m.dt.full)}</div>
+        </td>
       </tr>
     </table>`;
+
+  html += `<div class="doc-title">${escHtml(m.title)}</div>`;
+  if (m.trichYeu) {
+    html += `<div class="doc-trichyeu">${escHtml(m.trichYeu)}</div>`;
+  }
+  html += `<div class="doc-title-line"></div>`;
+
+  if (m.kgMode === 'center' && m.kgLines.length) {
+    html += `<div class="doc-kg-center">${m.kgLines.map(l => escHtml(l)).join('<br>')}</div>`;
+  } else if (m.kgMode === 'block' && m.kgLines.length) {
+    html += `<div class="doc-kg-block">${m.kgLines.map(l => `<div>${escHtml(l)}</div>`).join('')}</div>`;
+  }
+
+  m.paragraphs.forEach(p => {
+    html += `<p class="${p.noIndent ? 'no-indent' : ''}">${renderRunsHtml(p.runs)}</p>`;
+  });
+
+  if (m.footerMode === 'official') {
+    html += `
+      <table class="sig-tbl">
+        <tr>
+          <td>
+            <div class="noi-nhan-title">Nơi nhận:</div>
+            ${m.noiNhan.map(n => `<div class="noi-nhan-item">${escHtml(n)}</div>`).join('')}
+          </td>
+          <td>
+            <div class="sig-role">${escHtml(m.rightSigTitle)}</div>
+            <div class="sig-space"></div>
+            ${m.rightSigName ? `<div class="sig-name">${escHtml(m.rightSigName)}</div>` : ''}
+          </td>
+        </tr>
+      </table>`;
+  } else if (m.footerMode === 'proposal') {
+    html += `
+      <table class="sig-tbl">
+        <tr>
+          <td>
+            <div class="sig-role">${escHtml(m.leftSigTitle).replace(/\n/g, '<br>')}</div>
+            <div class="sig-space"></div>
+          </td>
+          <td>
+            <div class="sig-role">${escHtml(m.rightSigTitle)}</div>
+            <div class="sig-note">${escHtml(m.rightSigNote)}</div>
+            <div class="sig-space"></div>
+            <div class="sig-name">${escHtml(m.rightSigName)}</div>
+          </td>
+        </tr>
+      </table>`;
+  } else {
+    html += `
+      <table class="sig-tbl">
+        <tr>
+          <td>
+            <div class="sig-role">${escHtml(m.leftSigTitle)}</div>
+            <div class="sig-note">${escHtml(m.leftSigNote)}</div>
+            <div class="sig-space"></div>
+          </td>
+          <td>
+            <div class="sig-role">${escHtml(m.rightSigTitle)}</div>
+            <div class="sig-note">${escHtml(m.rightSigNote)}</div>
+            <div class="sig-space"></div>
+            ${m.rightSigName ? `<div class="sig-name">${escHtml(m.rightSigName)}</div>` : ''}
+          </td>
+        </tr>
+        ${m.extraCenterSig ? `<tr><td colspan="2" style="padding-top:10px;text-align:center;font-size:13pt;"><strong>${escHtml(m.extraCenterSig)}</strong></td></tr>` : ''}
+      </table>`;
+  }
+  return html;
 }
 
 function renderFormPreview() {
+  const t = document.getElementById('fType').value;
+  document.getElementById('formRuleNotice').innerHTML = FORM_NOTICES[t] || '';
   document.getElementById('printTarget').innerHTML = buildFormHtml();
 }
 
-function downloadWordDoc() {
-  const t = document.getElementById('fType').value;
-  const bodyHtml = buildFormHtml();
-  const fullDoc = `
-    <html xmlns:o="urn:schemas-microsoft-com:office:office"
-          xmlns:w="urn:schemas-microsoft-com:office:word"
-          xmlns="http://www.w3.org/TR/REC-html40">
-    <head><meta charset="utf-8"><title>Ho_so_CAP_Mui_Ne</title>
-    <style>
-      @page Section1 { size: 595.3pt 841.9pt; margin: 56.7pt 56.7pt 56.7pt 85.05pt; mso-header-margin: 35.4pt; mso-footer-margin: 35.4pt; }
-      div.Section1 { page: Section1; }
-      body { font-family: "Times New Roman", serif; font-size: 14pt; line-height: 1.45; color: #000; }
-      table { width: 100%; border-collapse: collapse; }
-      .doc-header-tbl td { text-align: center; vertical-align: top; font-size: 13pt; padding: 2pt; border: none; }
-      .doc-title { text-align: center; font-weight: bold; font-size: 15pt; margin-top: 14pt; margin-bottom: 4pt; text-transform: uppercase; }
-      .doc-subtitle { text-align: center; font-weight: bold; font-size: 13.5pt; margin-bottom: 12pt; }
-      p { text-align: justify; text-indent: 28pt; margin-top: 0; margin-bottom: 6pt; font-size: 14pt; }
-      p.no-indent { text-indent: 0; }
-      .sig-tbl { margin-top: 18pt; }
-      .sig-tbl td { width: 50%; text-align: center; vertical-align: top; font-size: 13pt; border: none; }
-    </style></head>
-    <body><div class="Section1">${bodyHtml}</div></body></html>`;
+/* ---------- BỘ SINH TỆP .DOCX THẬT 100% CHUẨN OOXML + NGHỊ ĐỊNH 30/2020/NĐ-CP (ZERO-DEPENDENCY) ---------- */
+function escXml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
 
-  const blob = new Blob(['\ufeff', fullDoc], { type: 'application/msword;charset=utf-8' });
+const CRC32_TBL = (() => {
+  const tbl = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    tbl[i] = c >>> 0;
+  }
+  return tbl;
+})();
+
+function crc32Bytes(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC32_TBL[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function deflateRawBlocks(raw) {
+  // RFC 1951 §3.2.4 valid DEFLATE (method 8) using stored blocks — 100% synchronous, zero external deps
+  const MAX_BLK = 65535;
+  const numBlocks = Math.max(1, Math.ceil(raw.length / MAX_BLK));
+  const out = new Uint8Array(raw.length + numBlocks * 5);
+  let inPos = 0, outPos = 0;
+  for (let b = 0; b < numBlocks; b++) {
+    const len = Math.min(MAX_BLK, raw.length - inPos);
+    const isFinal = (b === numBlocks - 1) ? 1 : 0;
+    const nlen = (~len) & 0xFFFF;
+    out[outPos++] = isFinal;
+    out[outPos++] = len & 0xFF;
+    out[outPos++] = (len >>> 8) & 0xFF;
+    out[outPos++] = nlen & 0xFF;
+    out[outPos++] = (nlen >>> 8) & 0xFF;
+    if (len > 0) {
+      out.set(raw.subarray(inPos, inPos + len), outPos);
+      inPos += len;
+      outPos += len;
+    }
+  }
+  return out;
+}
+
+function makeZipStore(entries) {
+  const enc = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+  entries.forEach(ent => {
+    const nameBytes = enc.encode(ent.name);
+    const rawBytes = (ent.data instanceof Uint8Array) ? ent.data : enc.encode(ent.data);
+    const crc = crc32Bytes(rawBytes);
+    const compBytes = deflateRawBlocks(rawBytes);
+    const lh = new ArrayBuffer(30 + nameBytes.length);
+    const lv = new DataView(lh);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0, true);
+    lv.setUint16(8, 8, true); // DEFLATE (method 8) required for strict OPC / Word compatibility
+    lv.setUint16(10, 0x4200, true);
+    lv.setUint16(12, 0x599F, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, compBytes.length, true);
+    lv.setUint32(22, rawBytes.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    new Uint8Array(lh, 30).set(nameBytes);
+    localParts.push(new Uint8Array(lh), compBytes);
+
+    const ch = new ArrayBuffer(46 + nameBytes.length);
+    const cv = new DataView(ch);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0, true);
+    cv.setUint16(10, 8, true); // DEFLATE
+    cv.setUint16(12, 0x4200, true);
+    cv.setUint16(14, 0x599F, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, compBytes.length, true);
+    cv.setUint32(24, rawBytes.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0x00000020, true);
+    cv.setUint32(42, offset, true);
+    new Uint8Array(ch, 46).set(nameBytes);
+    centralParts.push(new Uint8Array(ch));
+
+    offset += 30 + nameBytes.length + compBytes.length;
+  });
+
+  let cdSize = 0;
+  centralParts.forEach(p => { cdSize += p.length; });
+  const eocd = new ArrayBuffer(22);
+  const ev = new DataView(eocd);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  const totalLen = offset + cdSize + 22;
+  const out = new Uint8Array(totalLen);
+  let pos = 0;
+  localParts.forEach(p => { out.set(p, pos); pos += p.length; });
+  centralParts.forEach(p => { out.set(p, pos); pos += p.length; });
+  out.set(new Uint8Array(eocd), pos);
+  return out;
+}
+
+function wRun(text, opts = {}) {
+  const sz = opts.sz || 28; // default 14pt = 28 half-pt
+  let rPr = `<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>`;
+  if (opts.bold) rPr += `<w:b/>`;
+  if (opts.italic) rPr += `<w:i/>`;
+  rPr += `<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>`;
+  return `<w:r><w:rPr>${rPr}</w:rPr><w:t xml:space="preserve">${escXml(text)}</w:t></w:r>`;
+}
+
+function wPara(runsXml, opts = {}) {
+  // Strict OOXML CT_PPr order: pBdr -> spacing -> ind -> jc
+  let pPr = '';
+  if (opts.bottomRule) {
+    pPr += `<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="000000"/></w:pBdr>`;
+  }
+  const spBefore = opts.before !== undefined ? opts.before : 0;
+  const spAfter = opts.after !== undefined ? opts.after : 0;
+  const line = opts.line || 240;
+  pPr += `<w:spacing w:before="${spBefore}" w:after="${spAfter}" w:line="${line}" w:lineRule="auto"/>`;
+  const indAttrs = [];
+  if (opts.left) indAttrs.push(`w:left="${opts.left}"`);
+  if (opts.right) indAttrs.push(`w:right="${opts.right}"`);
+  if (opts.firstLine) indAttrs.push(`w:firstLine="${opts.firstLine}"`);
+  if (indAttrs.length) pPr += `<w:ind ${indAttrs.join(' ')}/>`;
+  if (opts.jc) pPr += `<w:jc w:val="${opts.jc}"/>`;
+  return `<w:p><w:pPr>${pPr}</w:pPr>${runsXml}</w:p>`;
+}
+
+function wRulePara(leftDxa, rightDxa, afterDxa = 100) {
+  return wPara(wRun('', { sz: 4 }), { bottomRule: true, before: 0, after: afterDxa, line: 60, left: leftDxa, right: rightDxa, jc: 'center' });
+}
+
+function wBorderlessTable(colWidths, rowsCellsXml) {
+  const gridCols = colWidths.map(w => `<w:gridCol w:w="${w}"/>`).join('');
+  const totalW = colWidths.reduce((a, b) => a + b, 0);
+  const rowsXml = rowsCellsXml.map(cells => {
+    const tcs = cells.map((cellXml, idx) => {
+      const span = cellXml.span || 1;
+      let cellW = 0;
+      for (let s = 0; s < span; s++) cellW += (colWidths[idx + s] || 0);
+      const spanXml = span > 1 ? `<w:gridSpan w:val="${span}"/>` : '';
+      return `<w:tc><w:tcPr><w:tcW w:w="${cellW}" w:type="dxa"/>${spanXml}<w:vAlign w:val="top"/></w:tcPr>${cellXml.content}</w:tc>`;
+    }).join('');
+    return `<w:tr>${tcs}</w:tr>`;
+  }).join('');
+  return `<w:tbl><w:tblPr><w:tblW w:w="${totalW}" w:type="dxa"/><w:tblBorders><w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="40" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="40" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${gridCols}</w:tblGrid>${rowsXml}</w:tbl>`;
+}
+
+function wGridTable(colWidths, headers, bodyRows) {
+  const gridCols = colWidths.map(w => `<w:gridCol w:w="${w}"/>`).join('');
+  const totalW = colWidths.reduce((a, b) => a + b, 0);
+  const mkRow = (cells, isHdr) => {
+    const tcs = cells.map((c, idx) => {
+      const jc = c.jc || (isHdr ? 'center' : 'left');
+      const runs = c.runs ? c.runs.map(r => wRun(r.text, { sz: r.sz || 26, bold: r.bold, italic: r.italic })).join('') : wRun(c.text || '', { sz: 26, bold: isHdr });
+      const shd = isHdr ? `<w:shd w:val="clear" w:color="auto" w:fill="E8F2EE"/>` : '';
+      return `<w:tc><w:tcPr><w:tcW w:w="${colWidths[idx]}" w:type="dxa"/>${shd}<w:vAlign w:val="center"/></w:tcPr>${wPara(runs, { before: 60, after: 60, line: 240, jc })}</w:tc>`;
+    }).join('');
+    return `<w:tr>${isHdr ? '<w:trPr><w:tblHeader/></w:trPr>' : ''}${tcs}</w:tr>`;
+  };
+  return `<w:tbl><w:tblPr><w:tblW w:w="${totalW}" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${gridCols}</w:tblGrid>${mkRow(headers, true)}${bodyRows.map(r => mkRow(r, false)).join('')}</w:tbl>`;
+}
+
+function wrapDocxPackage(bodyInnerXml) {
+  // Khổ A4 chuẩn NĐ 30/2020/NĐ-CP: 210x297mm (11906x16838 dxa); Lề Trên 20mm (1134), Dưới 20mm (1134), Trái 30mm (1701), Phải 20mm (1134)
+  const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    ${bodyInnerXml}
+    <w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:p>
+    <w:sectPr>
+      <w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+    </w:sectPr>
+  </w:body>
+</w:document>`;
+
+  const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:docDefaults>
+    <w:rPrDefault>
+      <w:rPr>
+        <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+        <w:sz w:val="28"/>
+        <w:szCs w:val="28"/>
+        <w:lang w:val="vi-VN"/>
+      </w:rPr>
+    </w:rPrDefault>
+  </w:docDefaults>
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+    <w:name w:val="Normal"/>
+    <w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>
+  </w:style>
+</w:styles>`;
+
+  const settingsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:view w:val="print"/>
+  <w:zoom w:percent="100"/>
+  <w:defaultTabStop w:val="720"/>
+</w:settings>`;
+
+  const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+  <Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>
+</Types>`;
+
+  const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+  const docRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+</Relationships>`;
+
+  return makeZipStore([
+    { name: '[Content_Types].xml', data: contentTypesXml },
+    { name: '_rels/.rels', data: rootRelsXml },
+    { name: 'word/_rels/document.xml.rels', data: docRelsXml },
+    { name: 'word/styles.xml', data: stylesXml },
+    { name: 'word/settings.xml', data: settingsXml },
+    { name: 'word/document.xml', data: docXml }
+  ]);
+}
+
+function buildND30HeaderXml(docNo, dtFull, showTag, formTag) {
+  let xml = '';
+  if (showTag && formTag) {
+    xml += wPara(wRun(formTag, { sz: 22, italic: true }), { before: 0, after: 80, jc: 'right' });
+  }
+  const leftCell =
+    wPara(wRun('CÔNG AN TỈNH LÂM ĐỒNG', { sz: 24 }), { before: 0, after: 0, jc: 'center' }) +
+    wPara(wRun('CÔNG AN PHƯỜNG MŨI NÉ', { sz: 24, bold: true }), { before: 20, after: 20, jc: 'center' }) +
+    wRulePara(1180, 1180, 100) +
+    wPara(wRun(`Số: ${docNo}`, { sz: 26 }), { before: 40, after: 0, jc: 'center' });
+
+  const rightCell =
+    wPara(wRun('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', { sz: 24, bold: true }), { before: 0, after: 0, jc: 'center' }) +
+    wPara(wRun('Độc lập - Tự do - Hạnh phúc', { sz: 26, bold: true }), { before: 20, after: 20, jc: 'center' }) +
+    wRulePara(860, 861, 100) +
+    wPara(wRun(`Mũi Né, ${dtFull}`, { sz: 26, italic: true }), { before: 40, after: 0, jc: 'center' });
+
+  xml += wBorderlessTable([3900, 5171], [[{ content: leftCell }, { content: rightCell }]]);
+  return xml;
+}
+
+function buildFormDocxBytes() {
+  const m = getFormModel();
+  let body = buildND30HeaderXml(m.docNo, m.dt.full, m.showTag, m.formTag);
+
+  body += wPara(wRun(m.title, { sz: 28, bold: true }), { before: 260, after: m.trichYeu ? 40 : 40, jc: 'center' });
+  if (m.trichYeu) {
+    body += wPara(wRun(m.trichYeu, { sz: 28, bold: true }), { before: 0, after: 40, jc: 'center' });
+  }
+  body += wRulePara(3235, 3236, 180);
+
+  if (m.kgMode === 'center' && m.kgLines.length) {
+    m.kgLines.forEach((line, idx) => {
+      body += wPara(wRun(line, { sz: 28 }), { before: idx === 0 ? 60 : 20, after: idx === m.kgLines.length - 1 ? 180 : 20, jc: 'center' });
+    });
+  } else if (m.kgMode === 'block' && m.kgLines.length) {
+    m.kgLines.forEach((line, idx) => {
+      body += wPara(wRun(line, { sz: 28 }), { before: idx === 0 ? 60 : 20, after: idx === m.kgLines.length - 1 ? 180 : 20, left: 1134, jc: 'left' });
+    });
+  }
+
+  m.paragraphs.forEach(p => {
+    const runsXml = p.runs.map(r => wRun(r.text, { sz: 28, bold: r.bold, italic: r.italic })).join('');
+    body += wPara(runsXml, {
+      before: 100,
+      after: 100,
+      line: 276, // 1.15 chuẩn dễ đọc NĐ 30
+      firstLine: p.noIndent ? 0 : 720, // 1.27 cm chuẩn NĐ 30
+      jc: p.align || 'both'
+    });
+  });
+
+  // Khối Nơi nhận & Chữ ký chuẩn NĐ 30/2020/NĐ-CP
+  body += wPara(wRun('', { sz: 12 }), { before: 120, after: 0 });
+  if (m.footerMode === 'official') {
+    const leftXml =
+      wPara(wRun('Nơi nhận:', { sz: 24, bold: true, italic: true }), { before: 0, after: 20, jc: 'left' }) +
+      m.noiNhan.map(n => wPara(wRun(n, { sz: 22 }), { before: 0, after: 20, line: 230, jc: 'left' })).join('');
+    const rightXml =
+      wPara(wRun(m.rightSigTitle, { sz: 28, bold: true }), { before: 0, after: 1140, jc: 'center' }) +
+      (m.rightSigName ? wPara(wRun(m.rightSigName, { sz: 28, bold: true }), { before: 0, after: 0, jc: 'center' }) : '');
+    body += wBorderlessTable([4535, 4536], [[{ content: leftXml }, { content: rightXml }]]);
+  } else if (m.footerMode === 'proposal') {
+    const leftLines = m.leftSigTitle.split('\n');
+    const leftXml = leftLines.map((ln, idx) =>
+      wPara(wRun(ln, { sz: 26, bold: true }), { before: 0, after: idx === leftLines.length - 1 ? 1080 : 20, jc: 'center' })
+    ).join('');
+    const rightXml =
+      wPara(wRun(m.rightSigTitle, { sz: 26, bold: true }), { before: 0, after: 20, jc: 'center' }) +
+      wPara(wRun(m.rightSigNote, { sz: 24, italic: true }), { before: 0, after: 960, jc: 'center' }) +
+      wPara(wRun(m.rightSigName, { sz: 26, bold: true }), { before: 0, after: 0, jc: 'center' });
+    body += wBorderlessTable([4535, 4536], [[{ content: leftXml }, { content: rightXml }]]);
+  } else {
+    const leftXml =
+      wPara(wRun(m.leftSigTitle, { sz: 26, bold: true }), { before: 0, after: 20, jc: 'center' }) +
+      wPara(wRun(m.leftSigNote, { sz: 24, italic: true }), { before: 0, after: 960, jc: 'center' });
+    const rightXml =
+      wPara(wRun(m.rightSigTitle, { sz: 26, bold: true }), { before: 0, after: 20, jc: 'center' }) +
+      wPara(wRun(m.rightSigNote, { sz: 24, italic: true }), { before: 0, after: 960, jc: 'center' }) +
+      (m.rightSigName ? wPara(wRun(m.rightSigName, { sz: 26, bold: true }), { before: 0, after: 0, jc: 'center' }) : '');
+    const rows = [[{ content: leftXml }, { content: rightXml }]];
+    if (m.extraCenterSig) {
+      rows.push([{ span: 2, content: wPara(wRun(m.extraCenterSig, { sz: 26, bold: true }), { before: 140, after: 0, jc: 'center' }) }]);
+    }
+    body += wBorderlessTable([4535, 4536], rows);
+  }
+  return wrapDocxPackage(body);
+}
+
+function triggerDocxDownload(bytes, filename, toastMsg) {
+  const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  const names = {
-    m01: 'Mau_01_Phieu_de_xuat_xu_ly_don_CAP_MuiNe.doc',
-    m02: 'Mau_02_Phieu_chuyen_don_CAP_MuiNe.doc',
-    m03: 'Mau_03_Thong_bao_chuyen_don_CAP_MuiNe.doc',
-    m04: 'Mau_04_Phieu_huong_dan_1_noidung_CAP_MuiNe.doc',
-    m05: 'Mau_05_Phieu_huong_dan_nhieu_noidung_CAP_MuiNe.doc',
-    bb48: 'Bien_ban_Doi_thoai_som_48h_CAP_MuiNe.doc',
-    tcd: 'Phieu_Tiep_cong_dan_CAP_MuiNe.doc'
-  };
   a.href = url;
-  a.download = names[t] || 'Ho_so_Thanh_tra_CAP_MuiNe.doc';
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  showToast('Đã tải về file Word (.doc) chuẩn Nghị định 30/2020/NĐ-CP!');
+  showToast(toastMsg);
+}
+
+function downloadWordDoc() {
+  const t = document.getElementById('fType').value;
+  const bytes = buildFormDocxBytes();
+  const names = {
+    m01: 'Mau_01_Phieu_de_xuat_xu_ly_don_CAP_MuiNe.docx',
+    m02: 'Mau_02_Phieu_chuyen_don_CAP_MuiNe.docx',
+    m03: 'Mau_03_Thong_bao_chuyen_don_CAP_MuiNe.docx',
+    m04: 'Mau_04_Phieu_huong_dan_1_noidung_CAP_MuiNe.docx',
+    m05: 'Mau_05_Phieu_huong_dan_nhieu_noidung_CAP_MuiNe.docx',
+    bb48: 'Bien_ban_Doi_thoai_som_48h_CAP_MuiNe.docx',
+    tcd: 'Phieu_Tiep_cong_dan_CAP_MuiNe.docx'
+  };
+  triggerDocxDownload(bytes, names[t] || 'Ho_so_Thanh_tra_CAP_MuiNe.docx', 'Đã xuất tệp Word thật (.docx) chuẩn Nghị định 30/2020/NĐ-CP!');
 }
 
 function printCurrentForm() {
@@ -2480,9 +3069,9 @@ function copyFormText() {
       ta.select();
       const ok = document.execCommand && document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast(ok ? 'Đã sao chép toàn bộ nội dung biểu mẫu!' : 'Không thể sao chép tự động — hãy dùng nút Tải file Word (.doc).');
+      showToast(ok ? 'Đã sao chép toàn bộ nội dung biểu mẫu!' : 'Không thể sao chép tự động — hãy dùng nút Tải file Word (.docx).');
     } catch (e) {
-      showToast('Trình duyệt chặn clipboard — hãy dùng nút Tải file Word (.doc).');
+      showToast('Trình duyệt chặn clipboard — hãy dùng nút Tải file Word (.docx).');
     }
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2774,47 +3363,41 @@ function updateD48() {
 
 function exportRiskReportDoc() {
   const now = new Date();
-  const mm = String(now.getMonth() + 1).padStart(2, '0');
-  const yyyy = now.getFullYear();
+  const dt = getDateND30(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-25`);
+  let body = buildND30HeaderXml('.../PRS-CAPMN', dt.full, false, '');
+  body += wPara(wRun(`PHIẾU TỰ RÀ SOÁT 05 LĨNH VỰC TRỌNG ĐIỂM THÁNG ${dt.mm}/${dt.yyyy}`, { sz: 28, bold: true }), { before: 240, after: 40, jc: 'center' });
+  body += wPara(wRun('(Phục vụ giao ban Chỉ huy Công an phường Mũi Né phòng ngừa sai phạm từ sớm, từ xa)', { sz: 26, italic: true }), { before: 0, after: 60, jc: 'center' });
+  body += wRulePara(3235, 3236, 160);
+
+  const headers = [
+    { text: 'TT', jc: 'center' },
+    { text: 'Lĩnh vực trọng điểm', jc: 'center' },
+    { text: 'Điểm rủi ro', jc: 'center' },
+    { text: 'Mức cảnh báo và biện pháp kiểm soát', jc: 'center' }
+  ];
   const rows = riskZones.map((z, i) => {
-    const lvl = (z.hard || z.score >= 6) ? 'ĐỎ (Kiểm tra 100% trong 24h)' : (z.score >= 3 ? 'VÀNG (Rà soát 30% trong 72h)' : 'XANH (Hậu kiểm 10%)');
-    return `<tr><td style="text-align:center;">${i+1}</td><td>${escHtml(z.name)}</td><td style="text-align:center;">${z.score}/10</td><td><strong>${lvl}</strong>${z.hard ? '<br><em>Phát sinh ngưỡng đỏ: '+escHtml(z.hardLbl)+'</em>' : ''}</td></tr>`;
-  }).join('');
-  const html = `
-    <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
-    <head><meta charset="utf-8"><style>
-      @page Section1 { size: 595.3pt 841.9pt; margin: 56.7pt 56.7pt 56.7pt 85.05pt; }
-      div.Section1 { page: Section1; }
-      body { font-family: "Times New Roman", serif; font-size: 13.5pt; line-height: 1.4; }
-      table { width: 100%; border-collapse: collapse; margin-top: 10pt; }
-      th, td { border: 1px solid #000; padding: 5pt 6pt; vertical-align: top; }
-      .noborder td { border: none; text-align: center; }
-    </style></head><body><div class="Section1">
-      <table class="noborder"><tr>
-        <td style="width:45%;">CÔNG AN TỈNH LÂM ĐỒNG<br><strong>CÔNG AN PHƯỜNG MŨI NÉ</strong></td>
-        <td style="width:55%;"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br><strong>Độc lập – Tự do – Hạnh phúc</strong><br><em>Mũi Né, ngày 25 tháng ${mm} năm ${yyyy}</em></td>
-      </tr></table>
-      <h2 style="text-align:center;font-size:15pt;margin:14pt 0 6pt;">PHIẾU TỰ RÀ SOÁT 05 LĨNH VỰC TRỌNG ĐIỂM THÁNG ${mm}/${yyyy}</h2>
-      <p style="text-align:center;font-style:italic;margin-bottom:10pt;">(Phục vụ giao ban Chỉ huy Công an phường Mũi Né phòng ngừa sai phạm từ sớm, từ xa)</p>
-      <table>
-        <thead><tr><th style="width:7%;">TT</th><th style="width:45%;">Lĩnh vực trọng điểm</th><th style="width:12%;">Điểm rủi ro</th><th style="width:36%;">Mức cảnh báo &amp; Biện pháp kiểm soát</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-      <table class="noborder" style="margin-top:20pt;"><tr>
-        <td style="width:50%;"><strong>TRƯỞNG CÔNG AN PHƯỜNG</strong><br><em>(Ký, duyệt chỉ đạo)</em></td>
-        <td style="width:50%;"><strong>TỔ THAM MƯU TỔNG HỢP</strong><br><em>(Lập phiếu tự rà soát)</em></td>
-      </tr></table>
-    </div></body></html>`;
-  const blob = new Blob(['\ufeff', html], { type: 'application/msword;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `Phieu_Tu_Ra_Soat_05_Linh_Vuc_Thang_${mm}_${yyyy}_CAP_MuiNe.doc`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  showToast('Đã xuất Phiếu tự rà soát 05 lĩnh vực tháng (.doc)!');
+    const lvl = (z.hard || z.score >= 6) ? 'ĐỎ — Kiểm tra 100% trong 24 giờ' : (z.score >= 3 ? 'VÀNG — Rà soát 30% trong 72 giờ' : 'XANH — Hậu kiểm 10% hằng tháng');
+    const runs = [{ text: lvl, bold: true }];
+    if (z.hard) runs.push({ text: ` (Phát sinh ngưỡng đỏ: ${z.hardLbl})`, italic: true });
+    return [
+      { text: String(i + 1), jc: 'center' },
+      { text: z.name, jc: 'left' },
+      { text: `${z.score}/10`, jc: 'center' },
+      { runs, jc: 'left' }
+    ];
+  });
+  body += wGridTable([650, 4000, 1150, 3271], headers, rows);
+  body += wPara(wRun('', { sz: 12 }), { before: 160, after: 0 });
+  const leftXml =
+    wPara(wRun('Ý KIẾN CHỈ ĐẠO CỦA', { sz: 26, bold: true }), { before: 0, after: 20, jc: 'center' }) +
+    wPara(wRun('TRƯỞNG CÔNG AN PHƯỜNG', { sz: 26, bold: true }), { before: 0, after: 1080, jc: 'center' });
+  const rightXml =
+    wPara(wRun('TỔ THAM MƯU TỔNG HỢP', { sz: 26, bold: true }), { before: 0, after: 20, jc: 'center' }) +
+    wPara(wRun('(Lập phiếu tự rà soát)', { sz: 24, italic: true }), { before: 0, after: 960, jc: 'center' });
+  body += wBorderlessTable([4535, 4536], [[{ content: leftXml }, { content: rightXml }]]);
+
+  const bytes = wrapDocxPackage(body);
+  triggerDocxDownload(bytes, `Phieu_Tu_Ra_Soat_05_Linh_Vuc_Thang_${dt.mm}_${dt.yyyy}_CAP_MuiNe.docx`, 'Đã xuất Phiếu tự rà soát 05 lĩnh vực tháng (.docx) chuẩn NĐ 30!');
 }
 
 /* ---------- 7. PHÂN HỆ 6: TRA CỨU PHÁP LÝ 2026 ---------- */
@@ -2839,12 +3422,13 @@ function filterDocs() {
 (function init() {
   const now = new Date();
   const todayIso = localIsoDate(now);
-  const mm = String(now.getMonth() + 1).padStart(2, '0');
-  const yyyy = now.getFullYear();
+  const yestIso = localIsoDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
   document.getElementById('arrivalDate').value = todayIso;
   document.getElementById('fDate').value = todayIso;
+  document.getElementById('fRecvDate').value = todayIso;
+  document.getElementById('fWrittenDate').value = yestIso;
   document.getElementById('trDate').value = todayIso;
-  document.getElementById('fArrivalRef').value = `Số .../ĐẾN ngày .../${mm}/${yyyy}`;
+  document.getElementById('fArrivalRef').value = 'Số .../ĐẾN';
   renderScenarios();
   evalPetition();
   renderFormPreview();
